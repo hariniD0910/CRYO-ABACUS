@@ -80,6 +80,18 @@ Players must:
 - Avoid environmental obstacles.
 - Manage the available time.
 - Unlock the next stage through successful completion.
+
+- ## Visual Design
+
+The game features a magical frozen fantasy environment.
+
+Visual elements include:
+- Snow-covered landscapes.
+- Crystal formations.
+- Frozen forests and ancient ruins.
+- Magical lighting effects.
+- Animated environmental particles.
+- Frost-themed interface elements.
 - 
 Alternatively, run a local HTTP server and open the game through localhost.
 
