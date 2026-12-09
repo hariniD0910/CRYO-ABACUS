@@ -36,6 +36,15 @@ The game combines puzzle-solving, timing, strategy, and arcade gameplay.
 | P / Esc | Pause or open menu |
 | R | Restart game |
 
+## Game Objectives
+
+1. Complete the abacus challenges in each level.
+2. Balance the required column sums.
+3. Use angled bumpers to guide the beads.
+4. Avoid frost fractures and obstacles.
+5. Complete the stages before the timer expires.
+6. Achieve the highest possible score.
+
 A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and JavaScript, combining indirect angled-bumper rebound physics with real-time abacus column-sum arithmetic and timed hazard navigation.
 
 ---
