@@ -45,6 +45,15 @@ The game combines puzzle-solving, timing, strategy, and arcade gameplay.
 5. Complete the stages before the timer expires.
 6. Achieve the highest possible score.
 
+## Installation and Setup
+
+1. Clone or download the CRYO ABACUS repository.
+2. Extract the project files.
+3. Open the project folder.
+4. Run the START_GAME.bat file on Windows.
+5. The game will open in your default web browser.
+
+Alternatively, run a local HTTP server and open the game through localhost.
 A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and JavaScript, combining indirect angled-bumper rebound physics with real-time abacus column-sum arithmetic and timed hazard navigation.
 
 ---
