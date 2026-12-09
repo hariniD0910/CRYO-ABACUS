@@ -93,6 +93,17 @@ Visual elements include:
 - Animated environmental particles.
 - Frost-themed interface elements.
 - 
+- ## Future Enhancements
+
+Future development may include:
+
+- New frozen environments.
+- Additional gameplay challenges.
+- Improved visual effects.
+- More interactive obstacles.
+- Enhanced sound effects.
+- Additional gameplay statistics.
+- 
 Alternatively, run a local HTTP server and open the game through localhost.
 
 A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and JavaScript, combining indirect angled-bumper rebound physics with real-time abacus column-sum arithmetic and timed hazard navigation.
