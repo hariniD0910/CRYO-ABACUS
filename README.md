@@ -1,5 +1,22 @@
 # CRYO ABACUS – FROZEN DIMENSION
+## About the Game
 
+CRYO ABACUS – FROZEN DIMENSION is a 2D browser-based arcade game set in a magical frozen world.
+
+Players solve abacus-based challenges, control bead movements, use angled bumpers, and avoid dangerous frost fractures.
+
+The game combines puzzle-solving, timing, strategy, and arcade gameplay.
+## Key Features
+
+- Beautiful frozen fantasy environment.
+- Multiple playable game levels.
+- Interactive abacus-based gameplay.
+- Keyboard and mouse controls.
+- Angled bumper mechanics.
+- Frost fracture obstacles.
+- Sound effects and visual animations.
+- Score and progress tracking.
+- Restart option for replaying the game.
 A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and JavaScript, combining indirect angled-bumper rebound physics with real-time abacus column-sum arithmetic and timed hazard navigation.
 
 ---
