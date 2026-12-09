@@ -55,6 +55,19 @@ The game combines puzzle-solving, timing, strategy, and arcade gameplay.
 
 Alternatively, use a local HTTP server to run the game.
 
+## Game Architecture
+
+CRYO ABACUS is developed using a structured JavaScript architecture.
+
+The major components include:
+
+- Configuration System – Stores game settings.
+- Rendering System – Displays game graphics.
+- Input System – Handles player controls.
+- Physics System – Manages movement and collisions.
+- Level Management – Controls game progression.
+- Audio System – Manages sound effects.
+- 
 Alternatively, run a local HTTP server and open the game through localhost.
 A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and JavaScript, combining indirect angled-bumper rebound physics with real-time abacus column-sum arithmetic and timed hazard navigation.
 
