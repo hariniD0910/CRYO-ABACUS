@@ -1,5 +1,11 @@
 (() => {
   'use strict';
+  /*
+ * CRYO ABACUS – FROZEN DIMENSION
+ * Game Engine
+ * Handles game initialization, rendering, controls,
+ * level progression, collision detection and gameplay.
+ */
 
   /**
    * Core configuration for CRYO_ABACUS – FROZEN DIMENSION.
