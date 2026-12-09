@@ -17,6 +17,15 @@ The game combines puzzle-solving, timing, strategy, and arcade gameplay.
 - Sound effects and visual animations.
 - Score and progress tracking.
 - Restart option for replaying the game.
+
+- ## Technologies Used
+
+- HTML5 – Game structure and Canvas.
+- CSS3 – Styling and visual design.
+- JavaScript – Game logic and interactions.
+- HTML5 Canvas API – Rendering game graphics.
+- GitHub Pages – Game hosting and deployment.
+- 
 A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and JavaScript, combining indirect angled-bumper rebound physics with real-time abacus column-sum arithmetic and timed hazard navigation.
 
 ---
