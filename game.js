@@ -13,6 +13,9 @@
    */
   const GAME_CONFIG = Object.freeze({
     TITLE: 'CRYO ABACUS',
+    const GAME_CONFIG = Object.freeze({
+    TITLE: 'CRYO ABACUS',
+    VERSION: '1.0.0',
     SUBTITLE: 'FROZEN DIMENSION',
     PHASE: 'PHASE 18 - HUD, SETTINGS & RESPONSIVE INTERFACE',
     VIRTUAL_WIDTH: 1280,
