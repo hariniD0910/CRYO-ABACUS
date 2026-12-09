@@ -67,8 +67,22 @@ The major components include:
 - Physics System – Manages movement and collisions.
 - Level Management – Controls game progression.
 - Audio System – Manages sound effects.
+
+- ## Level Progression
+
+CRYO ABACUS features multiple stages in the Frozen Dimension.
+
+Each stage introduces different challenges and gameplay elements.
+
+Players must:
+- Complete the level objectives.
+- Balance the abacus values.
+- Avoid environmental obstacles.
+- Manage the available time.
+- Unlock the next stage through successful completion.
 - 
 Alternatively, run a local HTTP server and open the game through localhost.
+
 A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and JavaScript, combining indirect angled-bumper rebound physics with real-time abacus column-sum arithmetic and timed hazard navigation.
 
 ---
