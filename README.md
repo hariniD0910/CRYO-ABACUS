@@ -25,7 +25,17 @@ The game combines puzzle-solving, timing, strategy, and arcade gameplay.
 - JavaScript – Game logic and interactions.
 - HTML5 Canvas API – Rendering game graphics.
 - GitHub Pages – Game hosting and deployment.
-- 
+
+- ## Game Controls
+
+| Key | Action |
+|---|---|
+| A / Left Arrow | Move left |
+| D / Right Arrow | Move right |
+| Space / Enter | Select or launch |
+| P / Esc | Pause or open menu |
+| R | Restart game |
+
 A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and JavaScript, combining indirect angled-bumper rebound physics with real-time abacus column-sum arithmetic and timed hazard navigation.
 
 ---
