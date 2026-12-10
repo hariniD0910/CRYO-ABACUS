@@ -112,7 +112,7 @@ A five-level HTML5 Canvas puzzle-arcade game built with vanilla HTML, CSS, and J
 
 ## Project Description
 
-**CRYO ABACUS – FROZEN DIMENSION** challenges players to calibrate an ancient crystal frost-valve abacus across five escalating frozen realms. Because a cryo deflector shield blocks direct upward shots into the abacus columns, players must aim and bank crystal beads off angled bumper walls, chain consecutive rebounds, dodge timed frost fracture hazards, and balance every column's target sum before the frozen ledger countdown expires.
+**CRYO ABACUS – FROZEN DIMENSION** challenges players to calibrate an ancient crystal frost-valve abacus across ten escalating frozen realms. Because a cryo deflector shield blocks direct upward shots into the abacus columns, players must aim and bank crystal beads off angled bumper walls, chain consecutive rebounds, dodge timed frost fracture hazards, and balance every column's target sum before the frozen ledger countdown expires.
 
 ---
 
@@ -131,7 +131,7 @@ Calibrate all vertical abacus columns in each level so that every column's **Cur
 
 ---
 
-## Five-Level Progression
+## Ten-Level Progression
 
 1. **Level 1 — Crystal Awakening (`NOVICE`)**
    - *3 columns • Targets `[3, 4, 2]` • Bead values `+1, +2` • `120s` ledger • `1x` rebound*
@@ -149,6 +149,11 @@ Calibrate all vertical abacus columns in each level so that every column's **Cur
    - *5 columns • Targets `[15, 19, 13, 21, 17]` • Bead values `+1, +2, +3, +5` • `95s` ledger • `3x` rebounds*
    - Colossal glacier sanctum combining 9 angled bumpers, 5 moving/pulsing frost fractures, and a `3x` consecutive rebound requirement.
 
+6. **Level 6 — Frostfall Valley**
+7. **Level 7 — Crystal Caverns**
+8. **Level 8 — Moonlit Frostwood**
+9. **Level 9 — Frozen Sky Kingdom**
+10. **Level 10 — Eternal Crystal Sanctuary**
 ---
 
 ## Gameplay Rules
@@ -203,8 +208,8 @@ No build tools, package managers, or external frameworks are required.
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/<your-username>/CRYO_ABACUS.git
-   cd CRYO_ABACUS
+   git clone https://github.com/hariniD0910/CRYO-ABACUS.git
+   cd CRYO-ABACUS
    ```
 2. **Run locally** (choose either option):
    - Open `index.html` directly in any modern web browser.
