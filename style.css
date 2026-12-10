@@ -1111,3 +1111,15 @@ body {
   color: var(--cryo-text);
   background-color: #0b1e16;
 }
+
+/* Respect operating-system reduced-motion preferences for interface transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
