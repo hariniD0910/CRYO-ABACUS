@@ -25,3 +25,6 @@ jobs:
 
       - name: Validate game JavaScript syntax
         run: node --check game.js
+
+      - name: Validate project structure and level configuration
+        run: node scripts/validate-project.mjs
