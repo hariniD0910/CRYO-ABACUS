@@ -35,7 +35,9 @@ for (const id of ['main-menu', 'level-select-screen', 'how-to-play-screen', 'ach
 }
 
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'Reduced-motion support must remain present.');
-assert.match(readme, /Ten-Level Progression/, 'README must document the ten-level progression.');
+assert.match(readme, /## Levels/, 'README must document the game levels.');
+const documentedLevels = [...readme.matchAll(/^\\d+\\. /gm)].length;
+assert.equal(documentedLevels, totalLevels, 'README level list must match the configured level count.');
 assert.match(readme, /https:\/\/harinid0910\.github\.io\/CRYO-ABACUS\//, 'README must link to the published game.');
 
 console.log(`Project validation passed: ${totalLevels} sequential level definitions and required entry-point features found.`);
