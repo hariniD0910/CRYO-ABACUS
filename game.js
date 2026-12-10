@@ -5378,6 +5378,11 @@
       this.stateManager.onChange((nextState) => this.ui.syncState(nextState));
 
       this._onResize = this._syncCanvasResolution.bind(this);
+      this._onVisibilityChange = () => {
+        if (document.hidden && this.stateManager.is(GAME_STATES.PLAYING)) {
+          this.togglePause();
+        }
+      };
       this._loop = this._tick.bind(this);
     }
 
@@ -5646,6 +5651,7 @@
       this._applyVisualSettings();
       window.addEventListener('resize', this._onResize);
       document.addEventListener('fullscreenchange', this._onResize);
+      document.addEventListener('visibilitychange', this._onVisibilityChange);
 
       this.assets.loadImage('menuBg', GAME_CONFIG.MENU_BG_FILE).catch(() => {});
       this.assets.loadImage('levelSelectBg', GAME_CONFIG.LEVEL_SELECT_BG_FILE).catch(() => {});
@@ -5674,6 +5680,7 @@
       this.audio.stopMusic();
       window.removeEventListener('resize', this._onResize);
       document.removeEventListener('fullscreenchange', this._onResize);
+      document.removeEventListener('visibilitychange', this._onVisibilityChange);
       this.input.destroy();
     }
 
