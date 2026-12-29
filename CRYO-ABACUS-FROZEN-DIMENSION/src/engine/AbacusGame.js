@@ -16,6 +16,12 @@ export class AbacusGame {
       5: 'Realm V: Ancient Sanctuary',
     };
 
+    this.realmTimers = { 1: 90, 2: 120, 3: 135, 4: 150, 5: 180 };
+    this.realmObjectives = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 7 };
+    this.puzzlesSolved = 0;
+    this.puzzlesRequired = 3;
+    this.outcome = null; // 'success' | 'failure' | null
+
     this.columns = [[], [], [], []];
     this.columnTargets = [6, 7, 11, 8];
     this.maxBeadsPerColumn = 6;
@@ -35,7 +41,10 @@ export class AbacusGame {
   start(realmId = 1) {
     this.realmId = Number(realmId) || 1;
     this.score = 0;
-    this.timeLeft = 60;
+    this.timeLeft = this.realmTimers[this.realmId] || 90;
+    this.puzzlesSolved = 0;
+    this.puzzlesRequired = this.realmObjectives[this.realmId] || 3;
+    this.outcome = null;
     this.isPaused = false;
     this.isGameOver = false;
     this._setupNewPuzzle();
@@ -58,6 +67,7 @@ export class AbacusGame {
       this.timeLeft = Math.max(0, this.timeLeft - 1);
       if (this.timeLeft === 0) {
         this.isGameOver = true;
+        this.outcome = 'failure';
         this.feedback = `Time's up! Final Score: ${this.score}`;
       }
       this._emit();
@@ -162,13 +172,25 @@ export class AbacusGame {
 
     if (allMatched) {
       this.score += 250;
-      this.timeLeft = Math.min(99, this.timeLeft + 10);
-      this._setupNewPuzzle();
-      this.feedback = 'All Columns Balanced! +250 pts & +10s!';
+      this.puzzlesSolved += 1;
+      if (this.puzzlesSolved >= this.puzzlesRequired) {
+        this.isGameOver = true;
+        this.outcome = 'success';
+        this.feedback = `Realm Complete! Final Score: ${this.score}`;
+      } else {
+        this._setupNewPuzzle();
+        this.feedback = `Puzzle ${this.puzzlesSolved}/${this.puzzlesRequired} Solved! +250 pts`;
+      }
     }
   }
 
   _setupNewPuzzle() {
+    this.realmTimers = { 1: 90, 2: 120, 3: 135, 4: 150, 5: 180 };
+    this.realmObjectives = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 7 };
+    this.puzzlesSolved = 0;
+    this.puzzlesRequired = 3;
+    this.outcome = null; // 'success' | 'failure' | null
+
     this.columns = [[], [], [], []];
     // Generate solvable targets using combinations of +1 and +5
     this.columnTargets = this.columns.map(() => {
@@ -211,6 +233,10 @@ export class AbacusGame {
         timeLeft: this.timeLeft,
         isPaused: this.isPaused,
         isGameOver: this.isGameOver,
+        outcome: this.outcome,
+        puzzlesSolved: this.puzzlesSolved,
+        puzzlesRequired: this.puzzlesRequired,
+        realmId: this.realmId,
         hazards: this.hazards,
         feedback: this.feedback,
       });

@@ -29,6 +29,11 @@ async function bootstrap() {
     onPause: () => game.togglePause(),
     onResume: () => game.togglePause(),
     onRestart: () => game.start(game.realmId),
+    onNextLevel: () => {
+      const nextId = Math.min(5, game.realmId + 1);
+      engine.setRealm(nextId);
+      game.start(nextId);
+    },
   });
 
   ui.bindNavigation({

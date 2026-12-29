@@ -104,7 +104,7 @@ export class UIManager {
     }
   }
 
-  bindGameplayControls({ onLaunchRod, onClearColumn, onPause, onResume, onRestart }) {
+  bindGameplayControls({ onLaunchRod, onClearColumn, onPause, onResume, onRestart, onNextLevel }) {
     this._onLaunchRod = onLaunchRod;
     this._onClearColumn = onClearColumn;
     this._aimedCol = 0;
@@ -113,11 +113,15 @@ export class UIManager {
     const pauseBtn = document.getElementById('btn-pause');
     const resumeBtn = document.getElementById('btn-resume');
     const restartBtn = document.getElementById('btn-restart');
+    const retryBtn = document.getElementById('btn-retry-level');
+    const nextBtn = document.getElementById('btn-next-level');
     const launchBtn = document.getElementById('btn-launch');
 
     if (pauseBtn && onPause) pauseBtn.addEventListener('click', onPause);
     if (resumeBtn && onResume) resumeBtn.addEventListener('click', onResume);
     if (restartBtn && onRestart) restartBtn.addEventListener('click', onRestart);
+    if (retryBtn && onRestart) retryBtn.addEventListener('click', onRestart);
+    if (nextBtn && onNextLevel) nextBtn.addEventListener('click', onNextLevel);
     if (launchBtn) launchBtn.addEventListener('click', () => this.fireAtColumn(this._aimedCol));
 
     document.querySelectorAll('.bumper-pad').forEach((pad) => {
@@ -259,7 +263,7 @@ export class UIManager {
 
   renderGameState(state) {
     const levelEl = document.getElementById('hud-level');
-    const targetEl = document.getElementById('hud-target');
+    const objectiveEl = document.getElementById('hud-objective');
     const timeEl = document.getElementById('hud-time');
     const scoreEl = document.getElementById('hud-score');
     const totalEl = document.getElementById('hud-total-sum');
@@ -267,14 +271,33 @@ export class UIManager {
     const currentEl = document.getElementById('launcher-current');
     const nextEl = document.getElementById('launcher-next');
     const pauseOverlay = document.getElementById('pause-overlay');
+    const resultOverlay = document.getElementById('result-overlay');
+    const resultTitle = document.getElementById('result-title');
+    const resultDesc = document.getElementById('result-desc');
+    const nextLevelBtn = document.getElementById('btn-next-level');
     const rodsContainer = document.getElementById('abacus-rods');
 
     if (levelEl) levelEl.textContent = state.realmName;
-    if (targetEl) targetEl.textContent = state.targetSum;
+    if (objectiveEl) objectiveEl.textContent = `${state.puzzlesSolved} / ${state.puzzlesRequired} Puzzles`;
     if (timeEl) timeEl.textContent = `${state.timeLeft}s`;
     if (scoreEl) scoreEl.textContent = state.score;
     if (totalEl) totalEl.textContent = state.totalSum;
     if (feedbackEl) feedbackEl.textContent = state.feedback;
+
+    if (resultOverlay) {
+      resultOverlay.classList.toggle('hidden', !state.isGameOver);
+      if (state.isGameOver && resultTitle && resultDesc) {
+        if (state.outcome === 'success') {
+          resultTitle.textContent = 'REALM COMPLETE';
+          resultDesc.textContent = `You balanced all ${state.puzzlesRequired} puzzles with ${state.timeLeft}s remaining! Score: ${state.score}`;
+          if (nextLevelBtn) nextLevelBtn.style.display = state.realmId < 5 ? 'block' : 'none';
+        } else {
+          resultTitle.textContent = 'TIME EXPIRED';
+          resultDesc.textContent = `You solved ${state.puzzlesSolved} of ${state.puzzlesRequired} puzzles. Score: ${state.score}`;
+          if (nextLevelBtn) nextLevelBtn.style.display = 'none';
+        }
+      }
+    }
     if (currentEl) {
       currentEl.textContent = `+${state.currentBead}`;
       currentEl.className = `bead-orb current ${state.currentBead === 5 ? 'golden' : 'cryon'}`;
