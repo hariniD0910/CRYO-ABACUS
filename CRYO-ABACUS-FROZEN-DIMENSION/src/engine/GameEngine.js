@@ -1,3 +1,5 @@
+import { EnvironmentRenderer } from './EnvironmentRenderer.js';
+
 /**
  * Core Game Engine
  * Handles the main requestAnimationFrame loop, delta-time calculation,
@@ -8,6 +10,7 @@ export class GameEngine {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.onStatsUpdate = onStatsUpdate;
+    this.environment = new EnvironmentRenderer();
 
     this.state = 'BOOT'; // BOOT | MENU | ACTIVE
     this.isRunning = false;
@@ -15,7 +18,6 @@ export class GameEngine {
     this.fps = 0;
     this._frameCount = 0;
     this._fpsTimer = 0;
-    this._pulse = 0;
 
     this._handleResize = this._handleResize.bind(this);
     this._loop = this._loop.bind(this);
@@ -76,34 +78,13 @@ export class GameEngine {
   }
 
   _update(dt) {
-    this._pulse += dt;
+    this.environment.update(dt);
   }
 
   _render() {
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const ctx = this.ctx;
-
-    // Deep cryo background
-    ctx.fillStyle = '#060d18';
-    ctx.fillRect(0, 0, width, height);
-
-    // Subtle dimensional grid to verify canvas rendering
-    const gridSize = 48;
-    const alpha = 0.05 + Math.sin(this._pulse * 1.5) * 0.02;
-    ctx.strokeStyle = `rgba(125, 249, 255, ${alpha.toFixed(3)})`;
-    ctx.lineWidth = 1;
-
-    ctx.beginPath();
-    for (let x = 0; x <= width; x += gridSize) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
-    }
-    for (let y = 0; y <= height; y += gridSize) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-    }
-    ctx.stroke();
+    this.environment.render(this.ctx, width, height);
   }
 
   _trackFps(dt) {

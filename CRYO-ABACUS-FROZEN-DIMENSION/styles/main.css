@@ -1,11 +1,12 @@
 :root {
-  --bg-deep: #060d18;
-  --bg-panel: rgba(10, 25, 47, 0.78);
-  --ice-primary: #7df9ff;
+  --bg-deep: #071122;
+  --bg-panel: rgba(10, 26, 46, 0.68);
+  --ice-primary: #8ef9ff;
   --ice-secondary: #38bdf8;
-  --ice-border: rgba(125, 249, 255, 0.28);
-  --text-main: #e6f4ff;
-  --text-muted: #8ab4d8;
+  --sun-warm: #ffd88a;
+  --ice-border: rgba(142, 249, 255, 0.32);
+  --text-main: #eef8ff;
+  --text-muted: #9ec5e2;
   --font-display: 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: 'Consolas', 'Courier New', monospace;
 }
@@ -95,12 +96,12 @@ body {
 
 .panel {
   text-align: center;
-  padding: 2.5rem 3rem;
+  padding: 2.5rem 3.25rem;
   background: var(--bg-panel);
   border: 1px solid var(--ice-border);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 0 40px rgba(56, 189, 248, 0.12);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 48px rgba(142, 249, 255, 0.14), inset 0 0 24px rgba(255, 216, 138, 0.06);
 }
 
 .panel h1 {
