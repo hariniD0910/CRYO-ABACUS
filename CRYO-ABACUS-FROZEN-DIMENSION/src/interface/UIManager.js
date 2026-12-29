@@ -198,6 +198,10 @@ export class UIManager {
       if (!el) return;
       el.classList.toggle('active', key === name);
     });
+    const guide = document.getElementById('aim-guide');
+    if (guide) {
+      guide.style.opacity = name === 'game' ? '1' : '0';
+    }
   }
 
   updateStats({ fps, width, height, state }) {

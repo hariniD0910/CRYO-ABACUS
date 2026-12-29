@@ -690,6 +690,29 @@ body {
   100% { box-shadow: 0 16px 42px rgba(0, 0, 0, 0.5); }
 }
 
+@media (max-width: 640px) {
+  .game-top-bar {
+    padding: 0.65rem 0.9rem;
+    gap: 0.5rem;
+  }
+  .abacus-rods {
+    gap: 0.45rem;
+  }
+  .abacus-col {
+    min-height: 185px;
+    padding: 0.5rem 0.25rem;
+  }
+  .bead-orb {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+  .bead-launcher {
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+  }
+}
+
 .launcher-slot {
   display: flex;
   flex-direction: column;
