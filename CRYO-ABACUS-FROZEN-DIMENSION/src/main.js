@@ -44,16 +44,29 @@ async function bootstrap() {
     });
   });
 
-  const settingInputs = document.querySelectorAll('#screen-settings input[type="checkbox"]');
-  if (settingInputs[0]) {
-    settingInputs[0].addEventListener('change', (e) => audio.setMusicEnabled(e.target.checked));
-  }
-  if (settingInputs[1]) {
-    settingInputs[1].addEventListener('change', (e) => audio.setSfxEnabled(e.target.checked));
-  }
-  if (settingInputs[2]) {
-    settingInputs[2].addEventListener('change', (e) => {
+  const musicToggle = document.getElementById('set-music-toggle');
+  const musicVol = document.getElementById('set-music-vol');
+  const sfxToggle = document.getElementById('set-sfx-toggle');
+  const sfxVol = document.getElementById('set-sfx-vol');
+  const particlesToggle = document.getElementById('set-particles-toggle');
+  const fullscreenBtn = document.getElementById('btn-fullscreen');
+
+  if (musicToggle) musicToggle.addEventListener('change', (e) => audio.setMusicEnabled(e.target.checked));
+  if (musicVol) musicVol.addEventListener('input', (e) => audio.setMusicVolume(e.target.value));
+  if (sfxToggle) sfxToggle.addEventListener('change', (e) => audio.setSfxEnabled(e.target.checked));
+  if (sfxVol) sfxVol.addEventListener('input', (e) => audio.setSfxVolume(e.target.value));
+  if (particlesToggle) {
+    particlesToggle.addEventListener('change', (e) => {
       engine.environment.particlesEnabled = e.target.checked;
+    });
+  }
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
     });
   }
 

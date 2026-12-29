@@ -8,6 +8,8 @@ export class AudioManager {
     this.ctx = null;
     this.musicEnabled = true;
     this.sfxEnabled = true;
+    this.musicVolume = 0.7;
+    this.sfxVolume = 0.8;
     this._musicTimer = null;
     this._noteIndex = 0;
   }
@@ -35,6 +37,14 @@ export class AudioManager {
     this.sfxEnabled = Boolean(enabled);
   }
 
+  setMusicVolume(val) {
+    this.musicVolume = Math.max(0, Math.min(1, Number(val) / 100));
+  }
+
+  setSfxVolume(val) {
+    this.sfxVolume = Math.max(0, Math.min(1, Number(val) / 100));
+  }
+
   startMusic() {
     if (!this.musicEnabled || this._musicTimer) return;
     this._ensureContext();
@@ -44,7 +54,7 @@ export class AudioManager {
       if (!this.musicEnabled || !this.ctx) return;
       const freq = notes[this._noteIndex % notes.length];
       this._noteIndex += 1;
-      this._playTone(freq, 1.4, 'sine', 0.035);
+      this._playTone(freq, 1.4, 'sine', 0.04 * this.musicVolume);
     }, 900);
   }
 
@@ -99,7 +109,7 @@ export class AudioManager {
       osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
     }
 
-    gain.gain.setValueAtTime(volume, now);
+    gain.gain.setValueAtTime(volume * this.sfxVolume, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
     osc.connect(gain);
