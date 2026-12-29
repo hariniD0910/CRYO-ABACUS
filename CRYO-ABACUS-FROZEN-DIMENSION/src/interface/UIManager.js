@@ -295,12 +295,23 @@ export class UIManager {
         const target = state.columnTargets[index];
         const colEl = document.createElement('div');
         colEl.className = 'abacus-col';
-        if (sum === target) colEl.classList.add('matched');
+        const hazard = state.hazards ? state.hazards[index] : 'none';
+        if (hazard === 'warning') colEl.classList.add('hazard-warning');
+        else if (hazard === 'active') colEl.classList.add('hazard-active');
+        else if (sum === target) colEl.classList.add('matched');
         else if (sum > target) colEl.classList.add('over');
 
         const targetLabel = document.createElement('div');
         targetLabel.className = 'col-target';
         targetLabel.textContent = `Target: ${target}`;
+        colEl.appendChild(targetLabel);
+
+        if (hazard !== 'none') {
+          const hazardBanner = document.createElement('div');
+          hazardBanner.className = `hazard-banner ${hazard}`;
+          hazardBanner.textContent = hazard === 'warning' ? '⚠ FRACTURE SOON' : '❄ FROST FRACTURE';
+          colEl.appendChild(hazardBanner);
+        }
 
         const rodArea = document.createElement('div');
         rodArea.className = 'col-rod-area';
@@ -334,7 +345,6 @@ export class UIManager {
         footer.appendChild(sumBadge);
         footer.appendChild(clearBtn);
 
-        colEl.appendChild(targetLabel);
         colEl.appendChild(rodArea);
         colEl.appendChild(footer);
         rodsContainer.appendChild(colEl);

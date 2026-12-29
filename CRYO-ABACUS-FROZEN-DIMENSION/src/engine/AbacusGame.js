@@ -27,6 +27,9 @@ export class AbacusGame {
     this.isGameOver = false;
     this.feedback = 'Place Cryon (+1) and Golden (+5) beads to match each column target!';
     this._timerAccum = 0;
+    this.hazards = ['none', 'none', 'none', 'none']; // 'none' | 'warning' | 'active'
+    this._hazardTimer = 0;
+    this._hazardPhaseTimers = [0, 0, 0, 0];
   }
 
   start(realmId = 1) {
@@ -59,12 +62,63 @@ export class AbacusGame {
       }
       this._emit();
     }
+
+    this._updateHazards(dt);
+  }
+
+  _updateHazards(dt) {
+    const interval = Math.max(5.5, 11 - this.realmId * 1.1);
+    const maxActive = this.realmId >= 3 ? 2 : 1;
+    let changed = false;
+
+    for (let i = 0; i < 4; i++) {
+      if (this.hazards[i] === 'warning') {
+        this._hazardPhaseTimers[i] -= dt;
+        if (this._hazardPhaseTimers[i] <= 0) {
+          this.hazards[i] = 'active';
+          this._hazardPhaseTimers[i] = 4 + this.realmId * 0.3;
+          changed = true;
+        }
+      } else if (this.hazards[i] === 'active') {
+        this._hazardPhaseTimers[i] -= dt;
+        if (this._hazardPhaseTimers[i] <= 0) {
+          this.hazards[i] = 'none';
+          changed = true;
+        }
+      }
+    }
+
+    this._hazardTimer += dt;
+    if (this._hazardTimer >= interval) {
+      this._hazardTimer = 0;
+      const busyCount = this.hazards.filter((h) => h !== 'none').length;
+      if (busyCount < maxActive) {
+        const freeCols = [0, 1, 2, 3].filter((i) => this.hazards[i] === 'none');
+        if (freeCols.length > 0) {
+          const pick = freeCols[Math.floor(Math.random() * freeCols.length)];
+          this.hazards[pick] = 'warning';
+          this._hazardPhaseTimers[pick] = 2.0; // Clear 2s warning before activating
+          changed = true;
+        }
+      }
+    }
+
+    if (changed) this._emit();
   }
 
   launchToColumn(colIndex) {
     if (this.isPaused || this.isGameOver) return;
     const col = this.columns[colIndex];
     if (!col) return;
+
+    if (this.hazards[colIndex] === 'active') {
+      this.hazards[colIndex] = 'none'; // Fair collision: absorbs bead and dissipates
+      this.currentBead = this.nextBead;
+      this.nextBead = this._randomBead();
+      this.feedback = `Frost Fracture on Column ${colIndex + 1} shattered the bead and dissipated!`;
+      this._emit();
+      return;
+    }
 
     if (col.length >= this.maxBeadsPerColumn) {
       this.feedback = `Column ${colIndex + 1} is full! Clear it to adjust beads.`;
@@ -157,6 +211,7 @@ export class AbacusGame {
         timeLeft: this.timeLeft,
         isPaused: this.isPaused,
         isGameOver: this.isGameOver,
+        hazards: this.hazards,
         feedback: this.feedback,
       });
     }

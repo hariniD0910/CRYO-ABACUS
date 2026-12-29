@@ -644,6 +644,42 @@ body {
   box-shadow: 0 0 16px rgba(255, 216, 138, 0.75);
 }
 
+/* Frost Fracture Hazards */
+.abacus-col.hazard-warning {
+  border-color: #f59e0b;
+  animation: fractureWarn 0.6s ease-in-out infinite alternate;
+}
+
+.abacus-col.hazard-active {
+  border-color: #c084fc;
+  background: rgba(46, 16, 72, 0.55);
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.45);
+}
+
+.hazard-banner {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  margin-bottom: 0.25rem;
+}
+
+.hazard-banner.warning {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
+.hazard-banner.active {
+  background: rgba(192, 132, 252, 0.28);
+  color: #e9d5ff;
+}
+
+@keyframes fractureWarn {
+  from { box-shadow: 0 0 6px rgba(245, 158, 11, 0.25); }
+  to { box-shadow: 0 0 16px rgba(245, 158, 11, 0.65); }
+}
+
 .launcher-slot {
   display: flex;
   flex-direction: column;
