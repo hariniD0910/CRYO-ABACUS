@@ -60,8 +60,23 @@ export class UIManager {
       });
     });
 
-    document.querySelectorAll('.realm-card.unlocked').forEach((card) => {
-      card.addEventListener('click', () => this.enterGame());
+    const infoBar = document.getElementById('map-info-bar');
+    document.querySelectorAll('.portal-node').forEach((node) => {
+      node.addEventListener('mouseenter', () => {
+        if (infoBar) {
+          infoBar.textContent = `${node.dataset.name}: ${node.dataset.desc}`;
+        }
+      });
+
+      node.addEventListener('click', () => {
+        if (node.classList.contains('locked')) {
+          if (infoBar) {
+            infoBar.textContent = `${node.dataset.name} is sealed. Complete the previous realm to unlock it.`;
+          }
+          return;
+        }
+        this.enterGame();
+      });
     });
   }
 
