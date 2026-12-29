@@ -104,8 +104,9 @@ export class UIManager {
     }
   }
 
-  bindGameplayControls({ onLaunchRod, onPause, onResume, onRestart }) {
+  bindGameplayControls({ onLaunchRod, onClearColumn, onPause, onResume, onRestart }) {
     this._onLaunchRod = onLaunchRod;
+    this._onClearColumn = onClearColumn;
 
     const pauseBtn = document.getElementById('btn-pause');
     const resumeBtn = document.getElementById('btn-resume');
@@ -134,8 +135,14 @@ export class UIManager {
     if (scoreEl) scoreEl.textContent = state.score;
     if (totalEl) totalEl.textContent = state.totalSum;
     if (feedbackEl) feedbackEl.textContent = state.feedback;
-    if (currentEl) currentEl.textContent = state.currentBead;
-    if (nextEl) nextEl.textContent = state.nextBead;
+    if (currentEl) {
+      currentEl.textContent = `+${state.currentBead}`;
+      currentEl.className = `bead-orb current ${state.currentBead === 5 ? 'golden' : 'cryon'}`;
+    }
+    if (nextEl) {
+      nextEl.textContent = `+${state.nextBead}`;
+      nextEl.className = `bead-orb next ${state.nextBead === 5 ? 'golden' : 'cryon'}`;
+    }
 
     if (pauseOverlay) {
       pauseOverlay.classList.toggle('hidden', !state.isPaused);
@@ -143,29 +150,55 @@ export class UIManager {
 
     if (rodsContainer) {
       rodsContainer.innerHTML = '';
-      state.rods.forEach((rod, index) => {
-        const rodEl = document.createElement('div');
-        rodEl.className = 'abacus-rod';
-        rodEl.addEventListener('click', () => {
+      state.columns.forEach((col, index) => {
+        const sum = state.columnSums[index];
+        const target = state.columnTargets[index];
+        const colEl = document.createElement('div');
+        colEl.className = 'abacus-col';
+        if (sum === target) colEl.classList.add('matched');
+        else if (sum > target) colEl.classList.add('over');
+
+        const targetLabel = document.createElement('div');
+        targetLabel.className = 'col-target';
+        targetLabel.textContent = `Target: ${target}`;
+
+        const rodArea = document.createElement('div');
+        rodArea.className = 'col-rod-area';
+        rodArea.addEventListener('click', () => {
           if (this._onLaunchRod) this._onLaunchRod(index);
         });
 
-        const beadsWrap = document.createElement('div');
-        beadsWrap.className = 'rod-beads';
-        rod.forEach((val) => {
+        col.forEach((val) => {
           const bead = document.createElement('span');
-          bead.className = 'bead-orb';
-          bead.textContent = val;
-          beadsWrap.appendChild(bead);
+          bead.className = `bead-orb ${val === 5 ? 'golden' : 'cryon'}`;
+          bead.style.zIndex = '1';
+          bead.textContent = `+${val}`;
+          rodArea.appendChild(bead);
         });
+
+        const footer = document.createElement('div');
+        footer.className = 'col-footer';
 
         const sumBadge = document.createElement('span');
         sumBadge.className = 'rod-sum';
-        sumBadge.textContent = state.rodSums[index];
+        sumBadge.textContent = `${sum}/${target}`;
 
-        rodEl.appendChild(beadsWrap);
-        rodEl.appendChild(sumBadge);
-        rodsContainer.appendChild(rodEl);
+        const clearBtn = document.createElement('button');
+        clearBtn.className = 'col-clear-btn';
+        clearBtn.type = 'button';
+        clearBtn.textContent = 'Clear';
+        clearBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (this._onClearColumn) this._onClearColumn(index);
+        });
+
+        footer.appendChild(sumBadge);
+        footer.appendChild(clearBtn);
+
+        colEl.appendChild(targetLabel);
+        colEl.appendChild(rodArea);
+        colEl.appendChild(footer);
+        rodsContainer.appendChild(colEl);
       });
     }
   }

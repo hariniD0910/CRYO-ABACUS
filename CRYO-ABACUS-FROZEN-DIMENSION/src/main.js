@@ -24,7 +24,8 @@ async function bootstrap() {
   engine.onUpdate = (dt) => game.update(dt);
 
   ui.bindGameplayControls({
-    onLaunchRod: (rodIndex) => game.launchToRod(rodIndex),
+    onLaunchRod: (colIndex) => game.launchToColumn(colIndex),
+    onClearColumn: (colIndex) => game.clearColumn(colIndex),
     onPause: () => game.togglePause(),
     onResume: () => game.togglePause(),
     onRestart: () => game.start(game.realmId),

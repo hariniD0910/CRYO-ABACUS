@@ -1,7 +1,8 @@
 /**
  * AbacusGame
- * Core gameplay controller for CRYO ABACUS - FROZEN DIMENSION.
- * Manages the abacus rods, bead launcher, target sums, timer, score, and pause state.
+ * Multi-column Abacus Puzzle System for CRYO ABACUS - FROZEN DIMENSION.
+ * Uses Cryon (+1) and Golden (+5) numbered crystal beads to match
+ * each column's required target total.
  */
 export class AbacusGame {
   constructor(onUpdate) {
@@ -15,30 +16,27 @@ export class AbacusGame {
       5: 'Realm V: Ancient Sanctuary',
     };
 
-    this.rods = [[], [], [], []]; // 4 abacus rods, max 5 beads each
-    this.maxBeadsPerRod = 5;
-    this.currentBead = 1;
-    this.nextBead = 2;
-    this.targetSum = 10;
+    this.columns = [[], [], [], []];
+    this.columnTargets = [6, 7, 11, 8];
+    this.maxBeadsPerColumn = 6;
+    this.currentBead = 1; // 1 (Cryon +1) or 5 (Golden +5)
+    this.nextBead = 5;
     this.score = 0;
     this.timeLeft = 60;
     this.isPaused = false;
     this.isGameOver = false;
-    this.feedback = 'Launch beads onto rods to match the Target Sum!';
+    this.feedback = 'Place Cryon (+1) and Golden (+5) beads to match each column target!';
     this._timerAccum = 0;
   }
 
   start(realmId = 1) {
     this.realmId = Number(realmId) || 1;
-    this.rods = [[], [], [], []];
     this.score = 0;
     this.timeLeft = 60;
     this.isPaused = false;
     this.isGameOver = false;
-    this.currentBead = this._randomBead();
-    this.nextBead = this._randomBead();
-    this.targetSum = this._generateTarget();
-    this.feedback = 'Launch beads onto rods to match the Target Sum!';
+    this._setupNewPuzzle();
+    this.feedback = 'Place Cryon (+1) and Golden (+5) beads to match each column target!';
     this._emit();
   }
 
@@ -63,81 +61,96 @@ export class AbacusGame {
     }
   }
 
-  launchToRod(rodIndex) {
+  launchToColumn(colIndex) {
     if (this.isPaused || this.isGameOver) return;
-    const rod = this.rods[rodIndex];
-    if (!rod) return;
+    const col = this.columns[colIndex];
+    if (!col) return;
 
-    if (rod.length >= this.maxBeadsPerRod) {
-      rod.shift(); // Slide off oldest bead if rod is full
+    if (col.length >= this.maxBeadsPerColumn) {
+      this.feedback = `Column ${colIndex + 1} is full! Clear it to adjust beads.`;
+      this._emit();
+      return;
     }
-    rod.push(this.currentBead);
 
+    col.push(this.currentBead);
+    const label = this.currentBead === 5 ? 'Golden +5' : 'Cryon +1';
     this.currentBead = this.nextBead;
     this.nextBead = this._randomBead();
 
-    this._checkMatch(rodIndex);
+    const colSum = this.getColumnSum(colIndex);
+    const target = this.columnTargets[colIndex];
+
+    if (colSum === target) {
+      this.feedback = `Column ${colIndex + 1} balanced at ${target}!`;
+    } else if (colSum > target) {
+      this.feedback = `Column ${colIndex + 1} exceeded ${target} (${colSum}). Click Clear to reset it.`;
+    } else {
+      this.feedback = `Added ${label} to Column ${colIndex + 1} (${colSum}/${target}).`;
+    }
+
+    this._checkPuzzleSolved();
     this._emit();
   }
 
-  clearRod(rodIndex) {
+  clearColumn(colIndex) {
     if (this.isPaused || this.isGameOver) return;
-    if (this.rods[rodIndex]) {
-      this.rods[rodIndex] = [];
-      this.feedback = `Cleared Rod ${rodIndex + 1}.`;
+    if (this.columns[colIndex]) {
+      this.columns[colIndex] = [];
+      this.feedback = `Cleared Column ${colIndex + 1}.`;
       this._emit();
     }
   }
 
-  _checkMatch(rodIndex) {
-    const rodSum = this.getRodSum(rodIndex);
-    const totalSum = this.getTotalSum();
+  _checkPuzzleSolved() {
+    const allMatched = this.columns.every(
+      (_, i) => this.getColumnSum(i) === this.columnTargets[i]
+    );
 
-    if (rodSum === this.targetSum || totalSum === this.targetSum) {
-      const bonus = rodSum === this.targetSum ? 150 : 100;
-      this.score += bonus;
-      this.timeLeft = Math.min(99, this.timeLeft + 5);
-      this.feedback = `Cryo Resonance! +${bonus} pts & +5s`;
-
-      if (rodSum === this.targetSum) {
-        this.rods[rodIndex] = [];
-      } else {
-        this.rods = [[], [], [], []];
-      }
-      this.targetSum = this._generateTarget();
-    } else {
-      this.feedback = `Launched bead onto Rod ${rodIndex + 1}.`;
+    if (allMatched) {
+      this.score += 250;
+      this.timeLeft = Math.min(99, this.timeLeft + 10);
+      this._setupNewPuzzle();
+      this.feedback = 'All Columns Balanced! +250 pts & +10s!';
     }
   }
 
-  getRodSum(rodIndex) {
-    return this.rods[rodIndex].reduce((sum, val) => sum + val, 0);
+  _setupNewPuzzle() {
+    this.columns = [[], [], [], []];
+    // Generate solvable targets using combinations of +1 and +5
+    this.columnTargets = this.columns.map(() => {
+      const fives = Math.floor(Math.random() * 3); // 0..2
+      const ones = 1 + Math.floor(Math.random() * 4); // 1..4
+      return fives * 5 + ones;
+    });
+    this.currentBead = this._randomBead();
+    this.nextBead = this._randomBead();
+  }
+
+  getColumnSum(colIndex) {
+    return this.columns[colIndex].reduce((sum, val) => sum + val, 0);
   }
 
   getTotalSum() {
-    return this.rods.reduce(
-      (total, rod) => total + rod.reduce((s, v) => s + v, 0),
+    return this.columns.reduce(
+      (total, col) => total + col.reduce((s, v) => s + v, 0),
       0
     );
   }
 
   _randomBead() {
-    const pool = [1, 2, 3, 4, 5];
-    return pool[Math.floor(Math.random() * pool.length)];
-  }
-
-  _generateTarget() {
-    return 6 + Math.floor(Math.random() * 14); // 6 to 19
+    return Math.random() < 0.38 ? 5 : 1; // Golden +5 or Cryon +1
   }
 
   _emit() {
     if (this.onUpdate) {
+      const totalTarget = this.columnTargets.reduce((a, b) => a + b, 0);
       this.onUpdate({
         realmName: this.realmNames[this.realmId] || this.realmNames[1],
-        rods: this.rods,
-        rodSums: this.rods.map((_, i) => this.getRodSum(i)),
+        columns: this.columns,
+        columnSums: this.columns.map((_, i) => this.getColumnSum(i)),
+        columnTargets: this.columnTargets,
         totalSum: this.getTotalSum(),
-        targetSum: this.targetSum,
+        targetSum: totalTarget,
         currentBead: this.currentBead,
         nextBead: this.nextBead,
         score: this.score,
