@@ -19,7 +19,7 @@
       </header>
 
       <!-- Full-screen Main Menu -->
-      <main id="menu-overlay" class="overlay">
+      <main id="screen-menu" class="screen active">
         <div class="menu-container">
           <div class="title-block">
             <p class="eyebrow">ENTER THE</p>
@@ -43,14 +43,99 @@
         </div>
       </main>
 
-      <!-- Fantasy Sub-panel Modal -->
-      <section id="menu-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-panel">
-          <header class="modal-header">
-            <h2 id="modal-title" class="modal-title">Panel</h2>
-            <button id="btn-modal-close" class="btn-close" type="button" aria-label="Close">&times;</button>
-          </header>
-          <div id="modal-body" class="modal-body"></div>
+      <!-- Active Game Screen -->
+      <section id="screen-game" class="screen" aria-label="Game Screen">
+        <div class="screen-panel">
+          <h2 class="screen-title">FROZEN DIMENSION</h2>
+          <p class="screen-desc">Dimension initialized. Gameplay systems will be mounted here.</p>
+          <button class="btn-fantasy btn-back" data-back type="button">Back to Main Menu</button>
+        </div>
+      </section>
+
+      <!-- Level Select Screen -->
+      <section id="screen-levels" class="screen" aria-label="Level Select">
+        <div class="screen-panel">
+          <h2 class="screen-title">LEVEL SELECT</h2>
+          <div class="card-grid">
+            <button class="realm-card unlocked" data-realm="1" type="button">
+              <span class="realm-num">REALM I</span>
+              <span class="realm-name">Whispering Frostwood</span>
+              <span class="realm-status">Unlocked</span>
+            </button>
+            <div class="realm-card locked">
+              <span class="realm-num">REALM II</span>
+              <span class="realm-name">Crystal Cavern</span>
+              <span class="realm-status">Locked</span>
+            </div>
+            <div class="realm-card locked">
+              <span class="realm-num">REALM III</span>
+              <span class="realm-name">Shattered Sanctum</span>
+              <span class="realm-status">Locked</span>
+            </div>
+          </div>
+          <button class="btn-fantasy btn-back" data-back type="button">Back to Main Menu</button>
+        </div>
+      </section>
+
+      <!-- Settings Screen -->
+      <section id="screen-settings" class="screen" aria-label="Settings">
+        <div class="screen-panel">
+          <h2 class="screen-title">SETTINGS</h2>
+          <div class="settings-list">
+            <label class="setting-row">
+              <span>Ambient Music</span>
+              <input type="checkbox" checked />
+            </label>
+            <label class="setting-row">
+              <span>Sound Effects</span>
+              <input type="checkbox" checked />
+            </label>
+            <label class="setting-row">
+              <span>Floating Particles</span>
+              <input type="checkbox" checked />
+            </label>
+          </div>
+          <button class="btn-fantasy btn-back" data-back type="button">Back to Main Menu</button>
+        </div>
+      </section>
+
+      <!-- How to Play Screen -->
+      <section id="screen-howto" class="screen" aria-label="How to Play">
+        <div class="screen-panel">
+          <h2 class="screen-title">HOW TO PLAY</h2>
+          <ul class="howto-list">
+            <li>Channel the ancient <strong>Cryo Abacus</strong> to balance frozen runes.</li>
+            <li>Align matching crystal frequencies to unlock sealed ruins.</li>
+            <li>Restore warmth and light across each realm of the Frozen Dimension.</li>
+          </ul>
+          <button class="btn-fantasy btn-back" data-back type="button">Back to Main Menu</button>
+        </div>
+      </section>
+
+      <!-- Achievements Screen -->
+      <section id="screen-achievements" class="screen" aria-label="Achievements">
+        <div class="screen-panel">
+          <h2 class="screen-title">ACHIEVEMENTS</h2>
+          <div class="achievement-list">
+            <div class="achievement-item locked">
+              <strong>Frostborne Initiate</strong>
+              <span>Enter the Frozen Dimension for the first time.</span>
+            </div>
+            <div class="achievement-item locked">
+              <strong>Crystal Harmonist</strong>
+              <span>Complete Realm I: Whispering Frostwood.</span>
+            </div>
+          </div>
+          <button class="btn-fantasy btn-back" data-back type="button">Back to Main Menu</button>
+        </div>
+      </section>
+
+      <!-- Quit Screen -->
+      <section id="screen-quit" class="screen" aria-label="Quit">
+        <div class="screen-panel">
+          <h2 class="screen-title">FAREWELL, TRAVELER</h2>
+          <p class="screen-desc">The Frozen Dimension awaits your return. You may safely close this tab.</p>
+          <button class="btn-fantasy btn-back" data-back type="button">Return to Main Menu</button>
         </div>
       </section>
 

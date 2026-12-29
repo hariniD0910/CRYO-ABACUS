@@ -1,6 +1,6 @@
 /**
  * UI Manager
- * Controls DOM-based HUD elements, full-screen main menu, and modal panels,
+ * Controls DOM-based HUD elements, full-screen navigation, and screen transitions,
  * keeping interface concerns separate from the canvas rendering engine.
  */
 export class UIManager {
@@ -8,7 +8,16 @@ export class UIManager {
     this.statusEl = document.getElementById('engine-status');
     this.fpsEl = document.getElementById('fps-counter');
     this.resolutionEl = document.getElementById('resolution-display');
-    this.menuOverlay = document.getElementById('menu-overlay');
+
+    this.screens = {
+      menu: document.getElementById('screen-menu'),
+      game: document.getElementById('screen-game'),
+      levels: document.getElementById('screen-levels'),
+      settings: document.getElementById('screen-settings'),
+      howto: document.getElementById('screen-howto'),
+      achievements: document.getElementById('screen-achievements'),
+      quit: document.getElementById('screen-quit'),
+    };
 
     this.startButton = document.getElementById('btn-start');
     this.levelsButton = document.getElementById('btn-levels');
@@ -17,99 +26,55 @@ export class UIManager {
     this.achievementsButton = document.getElementById('btn-achievements');
     this.quitButton = document.getElementById('btn-quit');
 
-    this.modal = document.getElementById('menu-modal');
-    this.modalTitle = document.getElementById('modal-title');
-    this.modalBody = document.getElementById('modal-body');
-    this.modalCloseButton = document.getElementById('btn-modal-close');
-
-    this._bindModalEvents();
+    this.onStartGame = null;
+    this.onReturnMenu = null;
   }
 
-  bindStartAction(callback) {
+  bindNavigation({ onStartGame, onReturnMenu }) {
+    this.onStartGame = onStartGame;
+    this.onReturnMenu = onReturnMenu;
+
     if (this.startButton) {
-      this.startButton.addEventListener('click', callback);
+      this.startButton.addEventListener('click', () => this.enterGame());
     }
-
     if (this.levelsButton) {
-      this.levelsButton.addEventListener('click', () =>
-        this.openModal(
-          'Level Select',
-          '<p>Choose a frozen realm to enter. Additional realms unlock as you master the Cryo Abacus.</p><p style="margin-top:0.75rem;color:#8ef9ff;">Realm I: Whispering Frostwood (Ready)</p>'
-        )
-      );
+      this.levelsButton.addEventListener('click', () => this.showScreen('levels'));
     }
-
     if (this.settingsButton) {
-      this.settingsButton.addEventListener('click', () =>
-        this.openModal(
-          'Settings',
-          '<p>Audio, particle density, and display preferences will be configurable here.</p>'
-        )
-      );
+      this.settingsButton.addEventListener('click', () => this.showScreen('settings'));
     }
-
     if (this.howtoButton) {
-      this.howtoButton.addEventListener('click', () =>
-        this.openModal(
-          'How to Play',
-          '<p>Channel the ancient Cryo Abacus to balance frozen runes, unlock sealed ruins, and restore warmth to the Frozen Dimension.</p>'
-        )
-      );
+      this.howtoButton.addEventListener('click', () => this.showScreen('howto'));
     }
-
     if (this.achievementsButton) {
-      this.achievementsButton.addEventListener('click', () =>
-        this.openModal(
-          'Achievements',
-          '<p>No achievements unlocked yet. Begin your journey to earn your first Frostborne Seal.</p>'
-        )
-      );
+      this.achievementsButton.addEventListener('click', () => this.showScreen('achievements'));
     }
-
     if (this.quitButton) {
-      this.quitButton.addEventListener('click', () =>
-        this.openModal(
-          'Quit Game',
-          '<p>You may close this browser tab to exit the Frozen Dimension, or close this dialog to return to the menu.</p>'
-        )
-      );
+      this.quitButton.addEventListener('click', () => this.showScreen('quit'));
     }
-  }
 
-  _bindModalEvents() {
-    if (this.modalCloseButton) {
-      this.modalCloseButton.addEventListener('click', () => this.closeModal());
-    }
-    if (this.modal) {
-      this.modal.addEventListener('click', (e) => {
-        if (e.target === this.modal) this.closeModal();
+    document.querySelectorAll('[data-back]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.showScreen('menu');
+        if (this.onReturnMenu) this.onReturnMenu();
       });
-    }
+    });
+
+    document.querySelectorAll('.realm-card.unlocked').forEach((card) => {
+      card.addEventListener('click', () => this.enterGame());
+    });
   }
 
-  openModal(title, htmlContent) {
-    if (!this.modal) return;
-    this.modalTitle.textContent = title;
-    this.modalBody.innerHTML = htmlContent;
-    this.modal.classList.remove('hidden');
+  enterGame() {
+    this.showScreen('game');
+    if (this.onStartGame) this.onStartGame();
   }
 
-  closeModal() {
-    if (this.modal) {
-      this.modal.classList.add('hidden');
-    }
-  }
-
-  hideMenu() {
-    if (this.menuOverlay) {
-      this.menuOverlay.classList.add('hidden');
-    }
-  }
-
-  showMenu() {
-    if (this.menuOverlay) {
-      this.menuOverlay.classList.remove('hidden');
-    }
+  showScreen(name) {
+    Object.entries(this.screens).forEach(([key, el]) => {
+      if (!el) return;
+      el.classList.toggle('active', key === name);
+    });
   }
 
   updateStats({ fps, width, height, state }) {

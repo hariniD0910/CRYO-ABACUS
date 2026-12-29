@@ -18,9 +18,9 @@ async function bootstrap() {
     ui.updateStats(stats);
   });
 
-  ui.bindStartAction(() => {
-    ui.hideMenu();
-    engine.setState('ACTIVE');
+  ui.bindNavigation({
+    onStartGame: () => engine.setState('ACTIVE'),
+    onReturnMenu: () => engine.setState('MENU'),
   });
 
   engine.init();

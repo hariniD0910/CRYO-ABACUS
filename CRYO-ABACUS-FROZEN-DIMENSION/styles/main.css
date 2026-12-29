@@ -91,23 +91,148 @@ body {
   backdrop-filter: blur(8px);
 }
 
-/* Full-screen Main Menu */
-.overlay {
-  pointer-events: auto;
+/* Full-screen Screens & Smooth Transitions */
+.screen {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at 50% 42%, rgba(7, 17, 34, 0.18), rgba(4, 10, 20, 0.62));
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.98) translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
   z-index: 1;
 }
 
-.overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+.screen.active {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) translateY(0);
+}
+
+.screen-panel {
+  width: min(92vw, 560px);
+  padding: 2.25rem 2.5rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(142, 249, 255, 0.14);
+  text-align: center;
+}
+
+.screen-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  letter-spacing: 0.14em;
+  color: var(--ivory);
+  margin-bottom: 1.25rem;
+}
+
+.screen-desc {
+  color: var(--ivory-soft);
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.btn-back {
+  margin-top: 1.5rem;
+  width: 100%;
+  max-width: 280px;
+}
+
+.card-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.realm-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.15rem;
+  background: rgba(10, 28, 48, 0.75);
+  border: 1px solid var(--ice-border);
+  border-radius: 8px;
+  color: var(--ivory);
+  font-family: var(--font-display);
+  text-align: left;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.realm-card.unlocked {
+  cursor: pointer;
+}
+
+.realm-card.unlocked:hover {
+  border-color: var(--sun-warm);
+  transform: translateY(-2px);
+}
+
+.realm-card.locked {
+  opacity: 0.5;
+}
+
+.realm-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ice-primary);
+}
+
+.realm-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.realm-status {
+  font-size: 0.75rem;
+  color: var(--sun-warm);
+}
+
+.settings-list,
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.setting-row,
+.achievement-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background: rgba(10, 28, 48, 0.65);
+  border: 1px solid var(--ice-border);
+  border-radius: 8px;
+  color: var(--ivory-soft);
+}
+
+.achievement-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.achievement-item strong {
+  color: var(--ivory);
+  font-family: var(--font-serif);
+}
+
+.howto-list {
+  text-align: left;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--ivory-soft);
+  line-height: 1.55;
 }
 
 .menu-container {
