@@ -18,16 +18,41 @@
         <div id="engine-status" class="status-pill">BOOTING...</div>
       </header>
 
+      <!-- Full-screen Main Menu -->
       <main id="menu-overlay" class="overlay">
-        <div class="panel">
-          <h1>CRYO ABACUS</h1>
-          <p class="tagline">FROZEN DIMENSION</p>
-          <p class="version-note">Foundation Build &bull; Engine &amp; Interface Ready</p>
-          <button id="btn-initialize" class="btn-primary" type="button">
-            Initialize Dimension
-          </button>
+        <div class="menu-container">
+          <div class="title-block">
+            <p class="eyebrow">ENTER THE</p>
+            <h1 class="game-title">CRYO ABACUS</h1>
+            <div class="title-ornament" aria-hidden="true">
+              <span class="line"></span>
+              <span class="diamond"></span>
+              <span class="line"></span>
+            </div>
+            <p class="tagline">FROZEN DIMENSION</p>
+          </div>
+
+          <nav class="menu-nav" aria-label="Main Menu">
+            <button id="btn-start" class="btn-fantasy btn-primary" type="button">Start Game</button>
+            <button id="btn-levels" class="btn-fantasy" type="button">Level Select</button>
+            <button id="btn-settings" class="btn-fantasy" type="button">Settings</button>
+            <button id="btn-howto" class="btn-fantasy" type="button">How to Play</button>
+            <button id="btn-achievements" class="btn-fantasy" type="button">Achievements</button>
+            <button id="btn-quit" class="btn-fantasy btn-quit" type="button">Quit</button>
+          </nav>
         </div>
       </main>
+
+      <!-- Fantasy Sub-panel Modal -->
+      <section id="menu-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel">
+          <header class="modal-header">
+            <h2 id="modal-title" class="modal-title">Panel</h2>
+            <button id="btn-modal-close" class="btn-close" type="button" aria-label="Close">&times;</button>
+          </header>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </section>
 
       <footer class="hud-bottom">
         <span id="fps-counter">FPS: --</span>
