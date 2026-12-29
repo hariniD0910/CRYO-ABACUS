@@ -29,7 +29,17 @@ export class UIManager {
     this.onStartGame = null;
     this.onReturnMenu = null;
     this._storageKey = 'cryo_abacus_progress';
+    this._achKey = 'cryo_abacus_achievements';
+    this._achievementDefs = [
+      { id: 'realm_1', title: 'Frostborne Initiate', desc: 'Complete Realm I: Whispering Frostwood.' },
+      { id: 'all_realms', title: 'Sanctuary Master', desc: 'Complete all 5 Realms of the Frozen Dimension.' },
+      { id: 'score_1000', title: 'Crystal Collector', desc: 'Reach a score of 1,000+ in a single realm.' },
+      { id: 'score_2500', title: 'Grand Abacus Sage', desc: 'Reach a score of 2,500+ in a single realm.' },
+      { id: 'acc_90', title: 'Precision Striker', desc: 'Complete a realm with 90%+ accuracy.' },
+      { id: 'rank_s', title: 'Rank S Sovereign', desc: 'Earn an S Rank on any realm.' },
+    ];
     this.syncLevelMap();
+    this.renderAchievements();
   }
 
   _loadProgress() {
@@ -59,6 +69,53 @@ export class UIManager {
     progress.unlockedLevel = Math.max(progress.unlockedLevel, Math.min(5, id + 1));
     this._saveProgress(progress);
     this.syncLevelMap();
+  }
+
+  checkAchievements(gameState) {
+    let unlocked = [];
+    try {
+      unlocked = JSON.parse(localStorage.getItem(this._achKey) || '[]');
+    } catch {
+      unlocked = [];
+    }
+    const progress = this._loadProgress();
+    const unlock = (id) => {
+      if (!unlocked.includes(id)) unlocked.push(id);
+    };
+
+    if (progress.completedLevels.includes(1)) unlock('realm_1');
+    if (progress.completedLevels.length >= 5) unlock('all_realms');
+    if (gameState.score >= 1000) unlock('score_1000');
+    if (gameState.score >= 2500) unlock('score_2500');
+    if (gameState.accuracy >= 90) unlock('acc_90');
+    if (gameState.rating === 'S') unlock('rank_s');
+
+    try {
+      localStorage.setItem(this._achKey, JSON.stringify(unlocked));
+    } catch {
+      // Ignore storage errors
+    }
+    this.renderAchievements();
+  }
+
+  renderAchievements() {
+    const list = document.querySelector('#screen-achievements .achievement-list');
+    if (!list) return;
+    let unlocked = [];
+    try {
+      unlocked = JSON.parse(localStorage.getItem(this._achKey) || '[]');
+    } catch {
+      unlocked = [];
+    }
+
+    list.innerHTML = '';
+    this._achievementDefs.forEach((ach) => {
+      const isUnlocked = unlocked.includes(ach.id);
+      const item = document.createElement('div');
+      item.className = `achievement-item ${isUnlocked ? 'unlocked' : 'locked'}`;
+      item.innerHTML = `<strong>${isUnlocked ? '★ ' : '🔒 '}${ach.title}</strong><span>${ach.desc}</span>`;
+      list.appendChild(item);
+    });
   }
 
   syncLevelMap() {

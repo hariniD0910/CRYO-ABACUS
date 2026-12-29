@@ -28,6 +28,7 @@ async function bootstrap() {
     }
     if (gameState.isGameOver && gameState.outcome === 'success') {
       ui.markLevelCompleted(gameState.realmId);
+      ui.checkAchievements(gameState);
     }
     ui.renderGameState(gameState);
   });
