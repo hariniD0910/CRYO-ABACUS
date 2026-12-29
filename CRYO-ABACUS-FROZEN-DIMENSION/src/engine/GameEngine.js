@@ -83,6 +83,9 @@ export class GameEngine {
 
   _update(dt) {
     this.environment.update(dt);
+    if (this.onUpdate && this.state === 'ACTIVE') {
+      this.onUpdate(dt);
+    }
   }
 
   _render() {

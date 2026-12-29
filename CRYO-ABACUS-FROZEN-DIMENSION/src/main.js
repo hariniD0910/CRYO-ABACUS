@@ -1,27 +1,40 @@
 import { GameEngine } from './engine/GameEngine.js';
+import { AbacusGame } from './engine/AbacusGame.js';
 import { UIManager } from './interface/UIManager.js';
 import { AssetLoader } from './assets/AssetLoader.js';
 
 /**
  * Application Bootstrap
- * Connects the AssetLoader, GameEngine, and UIManager.
+ * Connects the AssetLoader, GameEngine, AbacusGame, and UIManager.
  */
 async function bootstrap() {
   const canvas = document.getElementById('game-canvas');
   const ui = new UIManager();
   const assets = new AssetLoader();
 
-  // Preload future assets here
   await assets.loadManifest({ images: [], audio: [] });
+
+  const game = new AbacusGame((gameState) => {
+    ui.renderGameState(gameState);
+  });
 
   const engine = new GameEngine(canvas, (stats) => {
     ui.updateStats(stats);
+  });
+  engine.onUpdate = (dt) => game.update(dt);
+
+  ui.bindGameplayControls({
+    onLaunchRod: (rodIndex) => game.launchToRod(rodIndex),
+    onPause: () => game.togglePause(),
+    onResume: () => game.togglePause(),
+    onRestart: () => game.start(game.realmId),
   });
 
   ui.bindNavigation({
     onStartGame: (realmId = 1) => {
       engine.setRealm(realmId);
       engine.setState('ACTIVE');
+      game.start(realmId);
     },
     onReturnMenu: () => {
       engine.setRealm(1);

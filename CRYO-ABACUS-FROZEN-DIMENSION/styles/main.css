@@ -357,6 +357,190 @@ body {
   line-height: 1.55;
 }
 
+/* Gameplay HUD, Abacus Board & Bead Launcher */
+.game-hud-shell {
+  width: min(94vw, 780px);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.game-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ivory);
+}
+
+.target-num {
+  font-size: 1.45rem;
+  color: var(--sun-warm);
+  text-shadow: 0 0 12px rgba(255, 216, 138, 0.45);
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+.abacus-board {
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--ice-border);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.5);
+}
+
+.abacus-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.abacus-header strong {
+  color: var(--ice-primary);
+  font-size: 1rem;
+}
+
+.abacus-rods {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.abacus-rod {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 1rem;
+  background: rgba(8, 22, 40, 0.75);
+  border: 1px solid var(--ice-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.abacus-rod::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  right: 4rem;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(142, 249, 255, 0.35), rgba(255, 216, 138, 0.45));
+  z-index: 0;
+}
+
+.abacus-rod:hover {
+  border-color: var(--sun-warm);
+  background: rgba(14, 36, 62, 0.85);
+}
+
+.rod-beads {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rod-sum {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ivory);
+  background: rgba(6, 16, 30, 0.85);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--ice-border);
+}
+
+.bead-orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #061220;
+  background: radial-gradient(circle at 30% 30%, #ffffff, var(--ice-primary) 55%, #1d7ca8);
+  box-shadow: 0 0 12px rgba(142, 249, 255, 0.6);
+}
+
+.bead-orb.current {
+  width: 48px;
+  height: 48px;
+  font-size: 1.25rem;
+  background: radial-gradient(circle at 30% 30%, #fff8e6, var(--sun-warm) 55%, #b87b28);
+  box-shadow: 0 0 18px rgba(255, 216, 138, 0.65);
+}
+
+.bead-orb.next {
+  width: 36px;
+  height: 36px;
+  opacity: 0.8;
+}
+
+.game-feedback {
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  color: var(--ice-primary);
+  text-align: center;
+}
+
+.bead-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.launcher-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .menu-container {
   display: flex;
   flex-direction: column;

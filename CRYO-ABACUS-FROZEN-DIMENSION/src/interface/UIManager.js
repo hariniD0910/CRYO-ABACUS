@@ -103,4 +103,70 @@ export class UIManager {
       this.resolutionEl.textContent = `Canvas: ${width}x${height}`;
     }
   }
+
+  bindGameplayControls({ onLaunchRod, onPause, onResume, onRestart }) {
+    this._onLaunchRod = onLaunchRod;
+
+    const pauseBtn = document.getElementById('btn-pause');
+    const resumeBtn = document.getElementById('btn-resume');
+    const restartBtn = document.getElementById('btn-restart');
+
+    if (pauseBtn && onPause) pauseBtn.addEventListener('click', onPause);
+    if (resumeBtn && onResume) resumeBtn.addEventListener('click', onResume);
+    if (restartBtn && onRestart) restartBtn.addEventListener('click', onRestart);
+  }
+
+  renderGameState(state) {
+    const levelEl = document.getElementById('hud-level');
+    const targetEl = document.getElementById('hud-target');
+    const timeEl = document.getElementById('hud-time');
+    const scoreEl = document.getElementById('hud-score');
+    const totalEl = document.getElementById('hud-total-sum');
+    const feedbackEl = document.getElementById('game-feedback');
+    const currentEl = document.getElementById('launcher-current');
+    const nextEl = document.getElementById('launcher-next');
+    const pauseOverlay = document.getElementById('pause-overlay');
+    const rodsContainer = document.getElementById('abacus-rods');
+
+    if (levelEl) levelEl.textContent = state.realmName;
+    if (targetEl) targetEl.textContent = state.targetSum;
+    if (timeEl) timeEl.textContent = `${state.timeLeft}s`;
+    if (scoreEl) scoreEl.textContent = state.score;
+    if (totalEl) totalEl.textContent = state.totalSum;
+    if (feedbackEl) feedbackEl.textContent = state.feedback;
+    if (currentEl) currentEl.textContent = state.currentBead;
+    if (nextEl) nextEl.textContent = state.nextBead;
+
+    if (pauseOverlay) {
+      pauseOverlay.classList.toggle('hidden', !state.isPaused);
+    }
+
+    if (rodsContainer) {
+      rodsContainer.innerHTML = '';
+      state.rods.forEach((rod, index) => {
+        const rodEl = document.createElement('div');
+        rodEl.className = 'abacus-rod';
+        rodEl.addEventListener('click', () => {
+          if (this._onLaunchRod) this._onLaunchRod(index);
+        });
+
+        const beadsWrap = document.createElement('div');
+        beadsWrap.className = 'rod-beads';
+        rod.forEach((val) => {
+          const bead = document.createElement('span');
+          bead.className = 'bead-orb';
+          bead.textContent = val;
+          beadsWrap.appendChild(bead);
+        });
+
+        const sumBadge = document.createElement('span');
+        sumBadge.className = 'rod-sum';
+        sumBadge.textContent = state.rodSums[index];
+
+        rodEl.appendChild(beadsWrap);
+        rodEl.appendChild(sumBadge);
+        rodsContainer.appendChild(rodEl);
+      });
+    }
+  }
 }

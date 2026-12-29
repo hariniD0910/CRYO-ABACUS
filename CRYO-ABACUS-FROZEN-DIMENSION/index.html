@@ -45,10 +45,61 @@
 
       <!-- Active Game Screen -->
       <section id="screen-game" class="screen" aria-label="Game Screen">
-        <div class="screen-panel">
-          <h2 class="screen-title">FROZEN DIMENSION</h2>
-          <p class="screen-desc">Dimension initialized. Gameplay systems will be mounted here.</p>
-          <button class="btn-fantasy btn-back" data-back type="button">Back to Main Menu</button>
+        <div class="game-hud-shell">
+          <div class="game-top-bar">
+            <div class="hud-stat">
+              <span class="stat-label">LEVEL</span>
+              <span id="hud-level" class="stat-value">Realm I: Whispering Frostwood</span>
+            </div>
+            <div class="hud-stat target-box">
+              <span class="stat-label">TARGET SUM</span>
+              <span id="hud-target" class="stat-value target-num">10</span>
+            </div>
+            <div class="hud-stat">
+              <span class="stat-label">TIME</span>
+              <span id="hud-time" class="stat-value">60s</span>
+            </div>
+            <div class="hud-stat">
+              <span class="stat-label">SCORE</span>
+              <span id="hud-score" class="stat-value">0</span>
+            </div>
+            <button id="btn-pause" class="btn-fantasy btn-small" type="button">Pause</button>
+          </div>
+
+          <!-- Abacus Board -->
+          <div class="abacus-board">
+            <div class="abacus-header">
+              <span>Click a rod to launch bead</span>
+              <span>Total Sum: <strong id="hud-total-sum">0</strong></span>
+            </div>
+            <div id="abacus-rods" class="abacus-rods"></div>
+            <p id="game-feedback" class="game-feedback">Launch beads onto rods to match the Target Sum!</p>
+          </div>
+
+          <!-- Bead Launcher -->
+          <div class="bead-launcher">
+            <div class="launcher-slot">
+              <span class="stat-label">CURRENT BEAD</span>
+              <div id="launcher-current" class="bead-orb current">1</div>
+            </div>
+            <div class="launcher-slot">
+              <span class="stat-label">NEXT</span>
+              <div id="launcher-next" class="bead-orb next">2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pause-overlay" class="modal-backdrop hidden">
+          <div class="modal-panel">
+            <h2 class="screen-title">PAUSED</h2>
+            <p class="screen-desc">The Frozen Dimension is held in stasis.</p>
+            <div class="menu-nav" style="margin: 0 auto;">
+              <button id="btn-resume" class="btn-fantasy btn-primary" type="button">Resume</button>
+              <button id="btn-restart" class="btn-fantasy" type="button">Restart Level</button>
+              <button class="btn-fantasy btn-quit" data-back type="button">Back to Main Menu</button>
+            </div>
+          </div>
         </div>
       </section>
 
