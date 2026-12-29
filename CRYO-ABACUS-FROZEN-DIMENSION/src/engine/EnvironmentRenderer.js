@@ -15,6 +15,7 @@ export class EnvironmentRenderer {
   constructor() {
     this.time = 0;
     this.realmId = 1;
+    this.particlesEnabled = true;
     this.particles = this._createParticles(85);
     this.mistBands = this._createMistBands(5);
     this.waterfallDrops = this._createWaterfallDrops(60);
@@ -120,7 +121,9 @@ export class EnvironmentRenderer {
         break;
     }
     this._drawMist(ctx, width, height);
-    this._drawParticles(ctx, width, height);
+    if (this.particlesEnabled) {
+      this._drawParticles(ctx, width, height);
+    }
   }
 
   _drawSkyAndSunbeams(ctx, w, h) {
