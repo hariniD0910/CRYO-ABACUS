@@ -573,15 +573,43 @@ body {
 }
 
 .bead-launcher {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2.5rem;
+  gap: 2rem;
   padding: 0.85rem 1.5rem;
   background: var(--bg-panel);
   border: 1px solid var(--gold-border);
   border-radius: 12px;
   backdrop-filter: blur(12px);
+}
+
+.aim-guide {
+  position: fixed;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(142, 249, 255, 0.85), rgba(255, 216, 138, 0.25));
+  box-shadow: 0 0 10px rgba(142, 249, 255, 0.6);
+  transform-origin: bottom center;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.15s ease;
+}
+
+.abacus-col.aimed {
+  border-color: var(--ice-primary);
+  background: rgba(16, 44, 72, 0.88);
+}
+
+.bead-orb.flying {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.bead-orb.flying.hidden {
+  display: none;
 }
 
 .launcher-slot {

@@ -77,16 +77,19 @@
           </div>
 
           <!-- Bead Launcher -->
-          <div class="bead-launcher">
+          <div id="bead-launcher" class="bead-launcher">
+            <div id="aim-guide" class="aim-guide" aria-hidden="true"></div>
             <div class="launcher-slot">
-              <span class="stat-label">CURRENT BEAD</span>
-              <div id="launcher-current" class="bead-orb current">1</div>
+              <span class="stat-label">AIMING: COL <span id="aim-col-label">I</span></span>
+              <div id="launcher-current" class="bead-orb current cryon">+1</div>
             </div>
             <div class="launcher-slot">
               <span class="stat-label">NEXT</span>
-              <div id="launcher-next" class="bead-orb next">2</div>
+              <div id="launcher-next" class="bead-orb next golden">+5</div>
             </div>
+            <button id="btn-launch" class="btn-fantasy btn-small" type="button">Launch (Space)</button>
           </div>
+          <div id="flying-bead" class="bead-orb flying hidden" aria-hidden="true">+1</div>
         </div>
 
         <!-- Pause Overlay -->

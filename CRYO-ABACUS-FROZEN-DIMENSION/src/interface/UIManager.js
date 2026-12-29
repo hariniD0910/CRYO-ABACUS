@@ -107,14 +107,113 @@ export class UIManager {
   bindGameplayControls({ onLaunchRod, onClearColumn, onPause, onResume, onRestart }) {
     this._onLaunchRod = onLaunchRod;
     this._onClearColumn = onClearColumn;
+    this._aimedCol = 0;
+    this._isLaunching = false;
 
     const pauseBtn = document.getElementById('btn-pause');
     const resumeBtn = document.getElementById('btn-resume');
     const restartBtn = document.getElementById('btn-restart');
+    const launchBtn = document.getElementById('btn-launch');
 
     if (pauseBtn && onPause) pauseBtn.addEventListener('click', onPause);
     if (resumeBtn && onResume) resumeBtn.addEventListener('click', onResume);
     if (restartBtn && onRestart) restartBtn.addEventListener('click', onRestart);
+    if (launchBtn) launchBtn.addEventListener('click', () => this.fireAtColumn(this._aimedCol));
+
+    window.addEventListener('keydown', (e) => {
+      if (!this.screens.game || !this.screens.game.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        this.setAimedColumn(Math.max(0, this._aimedCol - 1));
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        this.setAimedColumn(Math.min(3, this._aimedCol + 1));
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        this.fireAtColumn(this._aimedCol);
+      }
+    });
+  }
+
+  setAimedColumn(colIndex) {
+    this._aimedCol = colIndex;
+    const roman = ['I', 'II', 'III', 'IV'];
+    const label = document.getElementById('aim-col-label');
+    if (label) label.textContent = roman[colIndex] || 'I';
+
+    document.querySelectorAll('.abacus-col').forEach((el, idx) => {
+      el.classList.toggle('aimed', idx === colIndex);
+    });
+    this._updateAimGuide();
+  }
+
+  _updateAimGuide() {
+    const guide = document.getElementById('aim-guide');
+    const launcherOrb = document.getElementById('launcher-current');
+    const cols = document.querySelectorAll('.abacus-col');
+    const targetCol = cols[this._aimedCol];
+    if (!guide || !launcherOrb || !targetCol) return;
+
+    const startRect = launcherOrb.getBoundingClientRect();
+    const endRect = targetCol.getBoundingClientRect();
+    const sx = startRect.left + startRect.width / 2;
+    const sy = startRect.top + startRect.height / 2;
+    const ex = endRect.left + endRect.width / 2;
+    const ey = endRect.bottom - 24;
+
+    const dx = ex - sx;
+    const dy = ey - sy;
+    const dist = Math.hypot(dx, dy);
+    const angle = Math.atan2(dx, -dy) * (180 / Math.PI);
+
+    guide.style.left = `${sx}px`;
+    guide.style.top = `${sy - dist}px`;
+    guide.style.height = `${dist}px`;
+    guide.style.transform = `rotate(${angle}deg)`;
+  }
+
+  fireAtColumn(colIndex) {
+    if (this._isLaunching || !this._onLaunchRod) return;
+    this.setAimedColumn(colIndex);
+
+    const launcherOrb = document.getElementById('launcher-current');
+    const flyingBead = document.getElementById('flying-bead');
+    const cols = document.querySelectorAll('.abacus-col');
+    const targetCol = cols[colIndex];
+
+    if (!launcherOrb || !flyingBead || !targetCol) {
+      this._onLaunchRod(colIndex);
+      return;
+    }
+
+    this._isLaunching = true;
+    const startRect = launcherOrb.getBoundingClientRect();
+    const endRect = targetCol.getBoundingClientRect();
+    const sx = startRect.left + startRect.width / 2;
+    const sy = startRect.top + startRect.height / 2;
+    const ex = endRect.left + endRect.width / 2;
+    const ey = endRect.top + endRect.height / 2;
+
+    flyingBead.textContent = launcherOrb.textContent;
+    flyingBead.className = `bead-orb flying ${launcherOrb.classList.contains('golden') ? 'golden' : 'cryon'}`;
+    flyingBead.classList.remove('hidden');
+
+    const duration = 220;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const t = Math.min((now - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      flyingBead.style.left = `${sx + (ex - sx) * ease}px`;
+      flyingBead.style.top = `${sy + (ey - sy) * ease}px`;
+
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        flyingBead.classList.add('hidden');
+        this._isLaunching = false;
+        this._onLaunchRod(colIndex);
+      }
+    };
+    requestAnimationFrame(step);
   }
 
   renderGameState(state) {
@@ -164,9 +263,8 @@ export class UIManager {
 
         const rodArea = document.createElement('div');
         rodArea.className = 'col-rod-area';
-        rodArea.addEventListener('click', () => {
-          if (this._onLaunchRod) this._onLaunchRod(index);
-        });
+        rodArea.addEventListener('mouseenter', () => this.setAimedColumn(index));
+        rodArea.addEventListener('click', () => this.fireAtColumn(index));
 
         col.forEach((val) => {
           const bead = document.createElement('span');
