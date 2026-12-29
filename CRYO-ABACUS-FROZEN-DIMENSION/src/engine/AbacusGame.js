@@ -21,6 +21,11 @@ export class AbacusGame {
     this.puzzlesSolved = 0;
     this.puzzlesRequired = 3;
     this.outcome = null; // 'success' | 'failure' | null
+    this.totalLaunches = 0;
+    this.wastedLaunches = 0;
+    this.accuracy = 100;
+    this.rating = 'A';
+    this.reward = 'Cryo Star';
 
     this.columns = [[], [], [], []];
     this.columnTargets = [6, 7, 11, 8];
@@ -45,6 +50,11 @@ export class AbacusGame {
     this.puzzlesSolved = 0;
     this.puzzlesRequired = this.realmObjectives[this.realmId] || 3;
     this.outcome = null;
+    this.totalLaunches = 0;
+    this.wastedLaunches = 0;
+    this.accuracy = 100;
+    this.rating = 'A';
+    this.reward = 'Cryo Star';
     this.isPaused = false;
     this.isGameOver = false;
     this._setupNewPuzzle();
@@ -121,7 +131,11 @@ export class AbacusGame {
     const col = this.columns[colIndex];
     if (!col) return;
 
+    this.totalLaunches += 1;
+
     if (this.hazards[colIndex] === 'active') {
+      this.wastedLaunches += 1;
+      this.accuracy = this._calcAccuracy();
       this.hazards[colIndex] = 'none'; // Fair collision: absorbs bead and dissipates
       this.currentBead = this.nextBead;
       this.nextBead = this._randomBead();
@@ -147,10 +161,12 @@ export class AbacusGame {
     if (colSum === target) {
       this.feedback = `Column ${colIndex + 1} balanced at ${target}!`;
     } else if (colSum > target) {
+      this.wastedLaunches += 1;
       this.feedback = `Column ${colIndex + 1} exceeded ${target} (${colSum}). Click Clear to reset it.`;
     } else {
       this.feedback = `Added ${label} to Column ${colIndex + 1} (${colSum}/${target}).`;
     }
+    this.accuracy = this._calcAccuracy();
 
     this._checkPuzzleSolved();
     this._emit();
@@ -171,16 +187,42 @@ export class AbacusGame {
     );
 
     if (allMatched) {
-      this.score += 250;
+      const targetPoints = Math.round(250 * (0.5 + this.accuracy / 200));
+      this.score += targetPoints;
       this.puzzlesSolved += 1;
       if (this.puzzlesSolved >= this.puzzlesRequired) {
+        const timeBonus = this.timeLeft * 10;
+        const accBonus = this.accuracy * 5;
+        this.score += timeBonus + accBonus;
+        this._computeRating();
         this.isGameOver = true;
         this.outcome = 'success';
         this.feedback = `Realm Complete! Final Score: ${this.score}`;
       } else {
         this._setupNewPuzzle();
-        this.feedback = `Puzzle ${this.puzzlesSolved}/${this.puzzlesRequired} Solved! +250 pts`;
+        this.feedback = `Puzzle ${this.puzzlesSolved}/${this.puzzlesRequired} Solved! +${targetPoints} pts`;
       }
+    }
+  }
+
+  _calcAccuracy() {
+    if (this.totalLaunches === 0) return 100;
+    return Math.max(0, Math.round(((this.totalLaunches - this.wastedLaunches) / this.totalLaunches) * 100));
+  }
+
+  _computeRating() {
+    if (this.accuracy >= 90 && this.timeLeft >= 30) {
+      this.rating = 'S';
+      this.reward = 'Frostborne Crown';
+    } else if (this.accuracy >= 75) {
+      this.rating = 'A';
+      this.reward = 'Cryo Star';
+    } else if (this.accuracy >= 55) {
+      this.rating = 'B';
+      this.reward = 'Glacial Seal';
+    } else {
+      this.rating = 'C';
+      this.reward = 'Ice Shard';
     }
   }
 
@@ -190,6 +232,11 @@ export class AbacusGame {
     this.puzzlesSolved = 0;
     this.puzzlesRequired = 3;
     this.outcome = null; // 'success' | 'failure' | null
+    this.totalLaunches = 0;
+    this.wastedLaunches = 0;
+    this.accuracy = 100;
+    this.rating = 'A';
+    this.reward = 'Cryo Star';
 
     this.columns = [[], [], [], []];
     // Generate solvable targets using combinations of +1 and +5
@@ -236,6 +283,9 @@ export class AbacusGame {
         outcome: this.outcome,
         puzzlesSolved: this.puzzlesSolved,
         puzzlesRequired: this.puzzlesRequired,
+        accuracy: this.accuracy,
+        rating: this.rating,
+        reward: this.reward,
         realmId: this.realmId,
         hazards: this.hazards,
         feedback: this.feedback,

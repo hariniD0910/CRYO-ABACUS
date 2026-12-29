@@ -288,15 +288,22 @@ export class UIManager {
       resultOverlay.classList.toggle('hidden', !state.isGameOver);
       if (state.isGameOver && resultTitle && resultDesc) {
         if (state.outcome === 'success') {
-          resultTitle.textContent = 'REALM COMPLETE';
-          resultDesc.textContent = `You balanced all ${state.puzzlesRequired} puzzles with ${state.timeLeft}s remaining! Score: ${state.score}`;
+          resultTitle.textContent = `REALM COMPLETE • RANK ${state.rating}`;
+          resultDesc.textContent = `Reward: ${state.reward} | Accuracy: ${state.accuracy}% | Time Left: ${state.timeLeft}s | Final Score: ${state.score}`;
           if (nextLevelBtn) nextLevelBtn.style.display = state.realmId < 5 ? 'block' : 'none';
         } else {
           resultTitle.textContent = 'TIME EXPIRED';
-          resultDesc.textContent = `You solved ${state.puzzlesSolved} of ${state.puzzlesRequired} puzzles. Score: ${state.score}`;
+          resultDesc.textContent = `Solved ${state.puzzlesSolved}/${state.puzzlesRequired} puzzles | Accuracy: ${state.accuracy}% | Score: ${state.score}`;
           if (nextLevelBtn) nextLevelBtn.style.display = 'none';
         }
       }
+    }
+
+    const board = document.querySelector('.abacus-board');
+    if (board && state.feedback && state.feedback.includes('Solved!')) {
+      board.classList.remove('celebrate');
+      void board.offsetWidth;
+      board.classList.add('celebrate');
     }
     if (currentEl) {
       currentEl.textContent = `+${state.currentBead}`;
