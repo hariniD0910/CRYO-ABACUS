@@ -45,6 +45,10 @@ export class GameEngine {
     this.state = nextState;
   }
 
+  setRealm(realmId) {
+    this.environment.setRealm(realmId);
+  }
+
   _handleResize() {
     const dpr = window.devicePixelRatio || 1;
     const width = window.innerWidth;

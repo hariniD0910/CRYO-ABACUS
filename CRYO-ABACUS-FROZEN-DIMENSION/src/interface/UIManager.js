@@ -75,14 +75,14 @@ export class UIManager {
           }
           return;
         }
-        this.enterGame();
+        this.enterGame(node.dataset.realm);
       });
     });
   }
 
-  enterGame() {
+  enterGame(realmId = 1) {
     this.showScreen('game');
-    if (this.onStartGame) this.onStartGame();
+    if (this.onStartGame) this.onStartGame(realmId);
   }
 
   showScreen(name) {

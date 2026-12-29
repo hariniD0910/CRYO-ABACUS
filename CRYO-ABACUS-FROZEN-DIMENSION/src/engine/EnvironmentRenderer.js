@@ -14,9 +14,14 @@
 export class EnvironmentRenderer {
   constructor() {
     this.time = 0;
+    this.realmId = 1;
     this.particles = this._createParticles(85);
     this.mistBands = this._createMistBands(5);
     this.waterfallDrops = this._createWaterfallDrops(60);
+  }
+
+  setRealm(realmId) {
+    this.realmId = Number(realmId) || 1;
   }
 
   _createParticles(count) {
@@ -89,14 +94,31 @@ export class EnvironmentRenderer {
   }
 
   render(ctx, width, height) {
-    this._drawSkyAndSunbeams(ctx, width, height);
-    this._drawDistantRuins(ctx, width, height);
-    this._drawWaterfallAndCliff(ctx, width, height);
-    this._drawTerrainAndStream(ctx, width, height);
-    this._drawWoodenBridge(ctx, width, height);
-    this._drawGlowingCrystals(ctx, width, height);
-    this._drawMagicalFlowers(ctx, width, height);
-    this._drawFramingTrees(ctx, width, height);
+    switch (this.realmId) {
+      case 2:
+        this._renderCrystalRuins(ctx, width, height);
+        break;
+      case 3:
+        this._renderWhisperingWood(ctx, width, height);
+        break;
+      case 4:
+        this._renderFloatingGardens(ctx, width, height);
+        break;
+      case 5:
+        this._renderAncientSanctuary(ctx, width, height);
+        break;
+      case 1:
+      default:
+        this._drawSkyAndSunbeams(ctx, width, height);
+        this._drawDistantRuins(ctx, width, height);
+        this._drawWaterfallAndCliff(ctx, width, height);
+        this._drawTerrainAndStream(ctx, width, height);
+        this._drawWoodenBridge(ctx, width, height);
+        this._drawGlowingCrystals(ctx, width, height);
+        this._drawMagicalFlowers(ctx, width, height);
+        this._drawFramingTrees(ctx, width, height);
+        break;
+    }
     this._drawMist(ctx, width, height);
     this._drawParticles(ctx, width, height);
   }
@@ -476,5 +498,121 @@ export class EnvironmentRenderer {
       ctx.arc(px, py, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
+  }
+
+  _renderCrystalRuins(ctx, w, h) {
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#050b1a');
+    bg.addColorStop(0.55, '#0c1f3d');
+    bg.addColorStop(1, '#123456');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Refracted cyan/violet cavern light
+    const glow = ctx.createRadialGradient(w * 0.5, h * 0.35, 20, w * 0.5, h * 0.35, w * 0.55);
+    glow.addColorStop(0, 'rgba(125, 249, 255, 0.28)');
+    glow.addColorStop(0.5, 'rgba(139, 92, 246, 0.14)');
+    glow.addColorStop(1, 'rgba(5, 11, 26, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Towering crystal spires
+    const spires = [
+      { x: w * 0.15, y: h * 0.9, w: 60, h: h * 0.55 },
+      { x: w * 0.32, y: h * 0.92, w: 45, h: h * 0.42 },
+      { x: w * 0.72, y: h * 0.9, w: 68, h: h * 0.6 },
+      { x: w * 0.86, y: h * 0.95, w: 50, h: h * 0.48 },
+    ];
+    for (const s of spires) {
+      ctx.fillStyle = 'rgba(90, 220, 255, 0.26)';
+      ctx.beginPath();
+      ctx.moveTo(s.x - s.w * 0.5, s.y);
+      ctx.lineTo(s.x, s.y - s.h);
+      ctx.lineTo(s.x + s.w * 0.5, s.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+    this._drawDistantRuins(ctx, w, h);
+    this._drawGlowingCrystals(ctx, w, h);
+  }
+
+  _renderWhisperingWood(ctx, w, h) {
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#04121c');
+    bg.addColorStop(0.5, '#0b2938');
+    bg.addColorStop(1, '#123e4a');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Mystic emerald-cyan canopy glow
+    const canopy = ctx.createRadialGradient(w * 0.5, h * 0.2, 10, w * 0.5, h * 0.2, w * 0.6);
+    canopy.addColorStop(0, 'rgba(94, 234, 212, 0.22)');
+    canopy.addColorStop(1, 'rgba(4, 18, 28, 0)');
+    ctx.fillStyle = canopy;
+    ctx.fillRect(0, 0, w, h);
+
+    this._drawTerrainAndStream(ctx, w, h);
+    this._drawMagicalFlowers(ctx, w, h);
+    this._drawFramingTrees(ctx, w, h);
+  }
+
+  _renderFloatingGardens(ctx, w, h) {
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0a1833');
+    bg.addColorStop(0.5, '#1b3f63');
+    bg.addColorStop(1, '#2b617a');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Warm golden-aurora sky glow
+    const aurora = ctx.createRadialGradient(w * 0.65, h * 0.2, 20, w * 0.65, h * 0.2, w * 0.55);
+    aurora.addColorStop(0, 'rgba(255, 216, 138, 0.3)');
+    aurora.addColorStop(0.5, 'rgba(125, 249, 255, 0.14)');
+    aurora.addColorStop(1, 'rgba(10, 24, 51, 0)');
+    ctx.fillStyle = aurora;
+    ctx.fillRect(0, 0, w, h);
+
+    // Floating sky islands
+    const islands = [
+      { x: w * 0.24, y: h * 0.62, rx: 110, ry: 26 },
+      { x: w * 0.54, y: h * 0.48, rx: 140, ry: 32 },
+      { x: w * 0.78, y: h * 0.66, rx: 95, ry: 22 },
+    ];
+    for (const isl of islands) {
+      ctx.fillStyle = '#142f47';
+      ctx.beginPath();
+      ctx.moveTo(isl.x - isl.rx, isl.y);
+      ctx.lineTo(isl.x + isl.rx, isl.y);
+      ctx.lineTo(isl.x, isl.y + isl.ry * 2.4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#b9dcf0';
+      ctx.beginPath();
+      ctx.ellipse(isl.x, isl.y, isl.rx, isl.ry * 0.45, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    this._drawMagicalFlowers(ctx, w, h);
+  }
+
+  _renderAncientSanctuary(ctx, w, h) {
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#050914');
+    bg.addColorStop(0.5, '#0e1f3a');
+    bg.addColorStop(1, '#1a3656');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Central Abacus energy core
+    const pulse = 0.85 + Math.sin(this.time * 2.2) * 0.15;
+    const core = ctx.createRadialGradient(w * 0.5, h * 0.45, 8, w * 0.5, h * 0.45, w * 0.35);
+    core.addColorStop(0, `rgba(255, 224, 150, ${0.48 * pulse})`);
+    core.addColorStop(0.35, `rgba(125, 249, 255, ${0.26 * pulse})`);
+    core.addColorStop(1, 'rgba(5, 9, 20, 0)');
+    ctx.fillStyle = core;
+    ctx.fillRect(0, 0, w, h);
+
+    this._drawDistantRuins(ctx, w, h);
+    this._drawGlowingCrystals(ctx, w, h);
   }
 }

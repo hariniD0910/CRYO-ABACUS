@@ -19,8 +19,14 @@ async function bootstrap() {
   });
 
   ui.bindNavigation({
-    onStartGame: () => engine.setState('ACTIVE'),
-    onReturnMenu: () => engine.setState('MENU'),
+    onStartGame: (realmId = 1) => {
+      engine.setRealm(realmId);
+      engine.setState('ACTIVE');
+    },
+    onReturnMenu: () => {
+      engine.setRealm(1);
+      engine.setState('MENU');
+    },
   });
 
   engine.init();
