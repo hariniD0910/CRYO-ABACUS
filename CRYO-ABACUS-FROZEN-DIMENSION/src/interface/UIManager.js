@@ -120,6 +120,14 @@ export class UIManager {
     if (restartBtn && onRestart) restartBtn.addEventListener('click', onRestart);
     if (launchBtn) launchBtn.addEventListener('click', () => this.fireAtColumn(this._aimedCol));
 
+    document.querySelectorAll('.bumper-pad').forEach((pad) => {
+      pad.addEventListener('click', () => {
+        const nextAngle = pad.dataset.angle === '45' ? '-45' : '45';
+        pad.dataset.angle = nextAngle;
+        pad.textContent = nextAngle === '45' ? '/' : '\\';
+      });
+    });
+
     window.addEventListener('keydown', (e) => {
       if (!this.screens.game || !this.screens.game.classList.contains('active')) return;
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -186,7 +194,25 @@ export class UIManager {
 
     this._isLaunching = true;
     const startRect = launcherOrb.getBoundingClientRect();
-    const endRect = targetCol.getBoundingClientRect();
+    const pads = document.querySelectorAll('.bumper-pad');
+    const hitPad = pads[colIndex];
+
+    // Calculate predictable 45-degree reflection target
+    let finalCol = colIndex;
+    let bouncePoint = null;
+    if (hitPad) {
+      const angle = Number(hitPad.dataset.angle); // 45 ('/') -> right (+1), -45 ('\') -> left (-1)
+      const offset = angle === 45 ? 1 : -1;
+      finalCol = Math.max(0, Math.min(3, colIndex + offset));
+      const padRect = hitPad.getBoundingClientRect();
+      bouncePoint = {
+        x: padRect.left + padRect.width / 2,
+        y: padRect.top + padRect.height / 2,
+      };
+    }
+
+    const finalColEl = cols[finalCol] || targetCol;
+    const endRect = finalColEl.getBoundingClientRect();
     const sx = startRect.left + startRect.width / 2;
     const sy = startRect.top + startRect.height / 2;
     const ex = endRect.left + endRect.width / 2;
@@ -196,21 +222,36 @@ export class UIManager {
     flyingBead.className = `bead-orb flying ${launcherOrb.classList.contains('golden') ? 'golden' : 'cryon'}`;
     flyingBead.classList.remove('hidden');
 
-    const duration = 220;
+    const duration = 280;
     const startTime = performance.now();
+    let bounced = false;
 
     const step = (now) => {
       const t = Math.min((now - startTime) / duration, 1);
-      const ease = 1 - Math.pow(1 - t, 3);
-      flyingBead.style.left = `${sx + (ex - sx) * ease}px`;
-      flyingBead.style.top = `${sy + (ey - sy) * ease}px`;
+      if (bouncePoint && t < 0.45) {
+        const segT = t / 0.45;
+        flyingBead.style.left = `${sx + (bouncePoint.x - sx) * segT}px`;
+        flyingBead.style.top = `${sy + (bouncePoint.y - sy) * segT}px`;
+      } else if (bouncePoint) {
+        if (!bounced && hitPad) {
+          bounced = true;
+          hitPad.classList.add('hit');
+          setTimeout(() => hitPad.classList.remove('hit'), 180);
+        }
+        const segT = (t - 0.45) / 0.55;
+        flyingBead.style.left = `${bouncePoint.x + (ex - bouncePoint.x) * segT}px`;
+        flyingBead.style.top = `${bouncePoint.y + (ey - bouncePoint.y) * segT}px`;
+      } else {
+        flyingBead.style.left = `${sx + (ex - sx) * t}px`;
+        flyingBead.style.top = `${sy + (ey - sy) * t}px`;
+      }
 
       if (t < 1) {
         requestAnimationFrame(step);
       } else {
         flyingBead.classList.add('hidden');
         this._isLaunching = false;
-        this._onLaunchRod(colIndex);
+        this._onLaunchRod(finalCol);
       }
     };
     requestAnimationFrame(step);
