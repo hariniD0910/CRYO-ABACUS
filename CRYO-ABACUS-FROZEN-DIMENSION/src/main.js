@@ -15,6 +15,9 @@ async function bootstrap() {
   await assets.loadManifest({ images: [], audio: [] });
 
   const game = new AbacusGame((gameState) => {
+    if (gameState.isGameOver && gameState.outcome === 'success') {
+      ui.markLevelCompleted(gameState.realmId);
+    }
     ui.renderGameState(gameState);
   });
 

@@ -28,6 +28,57 @@ export class UIManager {
 
     this.onStartGame = null;
     this.onReturnMenu = null;
+    this._storageKey = 'cryo_abacus_progress';
+    this.syncLevelMap();
+  }
+
+  _loadProgress() {
+    try {
+      const raw = localStorage.getItem(this._storageKey);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // Ignore storage errors
+    }
+    return { unlockedLevel: 1, completedLevels: [] };
+  }
+
+  _saveProgress(progress) {
+    try {
+      localStorage.setItem(this._storageKey, JSON.stringify(progress));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  markLevelCompleted(realmId) {
+    const id = Number(realmId) || 1;
+    const progress = this._loadProgress();
+    if (!progress.completedLevels.includes(id)) {
+      progress.completedLevels.push(id);
+    }
+    progress.unlockedLevel = Math.max(progress.unlockedLevel, Math.min(5, id + 1));
+    this._saveProgress(progress);
+    this.syncLevelMap();
+  }
+
+  syncLevelMap() {
+    const progress = this._loadProgress();
+    document.querySelectorAll('.portal-node').forEach((node) => {
+      const id = Number(node.dataset.realm);
+      const badge = node.querySelector('.portal-badge');
+      node.classList.remove('unlocked', 'completed', 'locked');
+
+      if (progress.completedLevels.includes(id)) {
+        node.classList.add('completed');
+        if (badge) badge.textContent = 'Completed';
+      } else if (id <= progress.unlockedLevel) {
+        node.classList.add('unlocked');
+        if (badge) badge.textContent = 'Unlocked';
+      } else {
+        node.classList.add('locked');
+        if (badge) badge.textContent = 'Locked';
+      }
+    });
   }
 
   bindNavigation({ onStartGame, onReturnMenu }) {
