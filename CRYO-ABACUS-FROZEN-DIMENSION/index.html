@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRYO ABACUS - FROZEN DIMENSION</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="game-root">
+    <!-- Core rendering canvas managed by GameEngine -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Interface / HUD overlay managed by UIManager -->
+    <div id="ui-layer">
+      <header class="hud-top">
+        <div class="brand">CRYO ABACUS <span class="subtitle">FROZEN DIMENSION</span></div>
+        <div id="engine-status" class="status-pill">BOOTING...</div>
+      </header>
+
+      <main id="menu-overlay" class="overlay">
+        <div class="panel">
+          <h1>CRYO ABACUS</h1>
+          <p class="tagline">FROZEN DIMENSION</p>
+          <p class="version-note">Foundation Build &bull; Engine &amp; Interface Ready</p>
+          <button id="btn-initialize" class="btn-primary" type="button">
+            Initialize Dimension
+          </button>
+        </div>
+      </main>
+
+      <footer class="hud-bottom">
+        <span id="fps-counter">FPS: --</span>
+        <span id="resolution-display">Canvas: --</span>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
