@@ -82,8 +82,8 @@ async function bootstrap() {
     onResume: () => game.togglePause(),
     onRestart: () => game.start(game.realmId),
     onNextLevel: () => {
-      const nextId = Math.min(5, game.realmId + 1);
-      engine.setRealm(nextId);
+      const nextId = Math.min(10, game.realmId + 1);
+      engine.setRealm(((nextId - 1) % 5) + 1);
       game.start(nextId);
     },
   });

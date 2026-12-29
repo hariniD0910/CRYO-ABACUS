@@ -66,7 +66,7 @@ export class UIManager {
     if (!progress.completedLevels.includes(id)) {
       progress.completedLevels.push(id);
     }
-    progress.unlockedLevel = Math.max(progress.unlockedLevel, Math.min(5, id + 1));
+    progress.unlockedLevel = Math.max(progress.unlockedLevel, Math.min(10, id + 1));
     this._saveProgress(progress);
     this.syncLevelMap();
   }
@@ -414,7 +414,7 @@ export class UIManager {
         if (state.outcome === 'success') {
           resultTitle.textContent = `REALM COMPLETE • RANK ${state.rating}`;
           resultDesc.textContent = `Reward: ${state.reward} | Accuracy: ${state.accuracy}% | Time Left: ${state.timeLeft}s | Final Score: ${state.score}`;
-          if (nextLevelBtn) nextLevelBtn.style.display = state.realmId < 5 ? 'block' : 'none';
+          if (nextLevelBtn) nextLevelBtn.style.display = state.realmId < 10 ? 'block' : 'none';
         } else {
           resultTitle.textContent = 'TIME EXPIRED';
           resultDesc.textContent = `Solved ${state.puzzlesSolved}/${state.puzzlesRequired} puzzles | Accuracy: ${state.accuracy}% | Score: ${state.score}`;

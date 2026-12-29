@@ -14,10 +14,15 @@ export class AbacusGame {
       3: 'Realm III: Whispering Wood',
       4: 'Realm IV: Floating Gardens',
       5: 'Realm V: Ancient Sanctuary',
+      6: 'Realm VI: Boreal Spire',
+      7: 'Realm VII: Shattered Glacier',
+      8: 'Realm VIII: Starlit Vault',
+      9: 'Realm IX: Temporal Rift',
+      10: 'Realm X: Heart of the Abacus',
     };
 
-    this.realmTimers = { 1: 90, 2: 120, 3: 135, 4: 150, 5: 180 };
-    this.realmObjectives = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 7 };
+    this.realmTimers = { 1: 90, 2: 120, 3: 135, 4: 150, 5: 165, 6: 180, 7: 195, 8: 210, 9: 225, 10: 240 };
+    this.realmObjectives = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: 10, 9: 11, 10: 12 };
     this.puzzlesSolved = 0;
     this.puzzlesRequired = 3;
     this.outcome = null; // 'success' | 'failure' | null

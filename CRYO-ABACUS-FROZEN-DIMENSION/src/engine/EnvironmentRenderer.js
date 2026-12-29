@@ -501,6 +501,16 @@ export class EnvironmentRenderer {
       ctx.arc(px, py, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
+
+    // Subtle snowfall
+    ctx.fillStyle = 'rgba(235, 248, 255, 0.45)';
+    for (let i = 0; i < 36; i++) {
+      const sx = ((i * 97 + this.time * (14 + (i % 5) * 3)) % w);
+      const sy = ((i * 61 + this.time * (26 + (i % 4) * 5)) % h);
+      ctx.beginPath();
+      ctx.arc(sx, sy, 1.4 + (i % 2) * 0.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   _renderCrystalRuins(ctx, w, h) {
