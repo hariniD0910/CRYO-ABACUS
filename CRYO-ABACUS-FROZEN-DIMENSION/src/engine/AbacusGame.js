@@ -68,6 +68,13 @@ export class AbacusGame {
     this._emit();
   }
 
+  selectBead(value) {
+    if (this.isPaused || this.isGameOver) return;
+    this.currentBead = value === 5 ? 5 : 1;
+    this.feedback = `Selected ${this.currentBead === 5 ? 'Golden +5' : 'Cryon +1'} bead.`;
+    this._emit();
+  }
+
   update(dt) {
     if (this.isPaused || this.isGameOver) return;
 

@@ -29,6 +29,7 @@ async function bootstrap() {
   ui.bindGameplayControls({
     onLaunchRod: (colIndex) => game.launchToColumn(colIndex),
     onClearColumn: (colIndex) => game.clearColumn(colIndex),
+    onSelectBead: (val) => game.selectBead(val),
     onPause: () => game.togglePause(),
     onResume: () => game.togglePause(),
     onRestart: () => game.start(game.realmId),

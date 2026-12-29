@@ -155,7 +155,7 @@ export class UIManager {
     }
   }
 
-  bindGameplayControls({ onLaunchRod, onClearColumn, onPause, onResume, onRestart, onNextLevel }) {
+  bindGameplayControls({ onLaunchRod, onClearColumn, onSelectBead, onPause, onResume, onRestart, onNextLevel }) {
     this._onLaunchRod = onLaunchRod;
     this._onClearColumn = onClearColumn;
     this._aimedCol = 0;
@@ -189,6 +189,18 @@ export class UIManager {
         this.setAimedColumn(Math.max(0, this._aimedCol - 1));
       } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
         this.setAimedColumn(Math.min(3, this._aimedCol + 1));
+      } else if (e.key === 'w' || e.key === 'W' || e.key === 's' || e.key === 'S') {
+        const pads = document.querySelectorAll('.bumper-pad');
+        const pad = pads[this._aimedCol];
+        if (pad) pad.click();
+      } else if (e.key === 'q' || e.key === 'Q') {
+        if (onSelectBead) onSelectBead(1);
+      } else if (e.key === 'e' || e.key === 'E') {
+        if (onSelectBead) onSelectBead(5);
+      } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+        if (onPause) onPause();
+      } else if (e.key === 'r' || e.key === 'R') {
+        if (onRestart) onRestart();
       } else if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
         this.fireAtColumn(this._aimedCol);
